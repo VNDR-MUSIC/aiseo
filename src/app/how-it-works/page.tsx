@@ -1,3 +1,4 @@
+
 'use client'
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -41,7 +42,7 @@ export default function HowItWorksPage() {
                         {heroImage && <Image src={heroImage.imageUrl} alt="How it works hero" fill style={{objectFit: 'cover'}} className="opacity-10" data-ai-hint={heroImage.imageHint} />}
                         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent"></div>
                     </div>
-                    <div className="container relative z-10">
+                    <div className="container mx-auto relative z-10">
                         <h1 className="font-headline text-4xl md:text-6xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-foreground via-accent to-foreground">The Engine of AI Dominance</h1>
                         <p className="mt-4 text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
                             Symbi is more than a tool—it's an automated intelligence layer for your brand. Discover the four-step process that transforms your digital presence from invisible to indispensable.
@@ -51,7 +52,7 @@ export default function HowItWorksPage() {
 
                 {/* Process Section */}
                 <section className="py-24">
-                    <div className="container">
+                    <div className="container mx-auto">
                         <div className="max-w-4xl mx-auto">
                             <ul className="space-y-16">
                                 {processSteps.map((step, index) => (
@@ -74,7 +75,7 @@ export default function HowItWorksPage() {
 
                 {/* Technology Deep Dive */}
                 <section className="py-24 bg-secondary">
-                    <div className="container text-center">
+                    <div className="container mx-auto text-center">
                         <h2 className="font-headline text-4xl md:text-5xl font-bold tracking-tight">Under the Hood</h2>
                         <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
                             Our platform is built on three core pillars of cutting-edge technology.

@@ -1,3 +1,4 @@
+
 'use client'
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -43,7 +44,7 @@ export default function AboutPage() {
                         {heroImage && <Image src={heroImage.imageUrl} alt="About us hero" fill style={{objectFit: 'cover'}} className="opacity-10" data-ai-hint={heroImage.imageHint} />}
                         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent"></div>
                     </div>
-                    <div className="container relative z-10">
+                    <div className="container mx-auto relative z-10">
                         <h1 className="font-headline text-4xl md:text-6xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-foreground via-accent to-foreground">We're Building the Future of Digital Identity</h1>
                         <p className="mt-4 text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
                             Our mission is to empower every business to be seen, heard, and chosen in an AI-first world.
@@ -53,7 +54,7 @@ export default function AboutPage() {
 
                 {/* Our Story */}
                 <section className="py-24">
-                    <div className="container grid grid-cols-1 md:grid-cols-3 gap-16 items-center">
+                    <div className="container mx-auto grid grid-cols-1 md:grid-cols-3 gap-16 items-center">
                         <div className="md:col-span-1">
                             <h2 className="font-headline text-4xl font-bold mb-4">Our Story</h2>
                         </div>
@@ -66,7 +67,7 @@ export default function AboutPage() {
 
                 {/* Mission & Vision */}
                  <section className="py-24 bg-secondary">
-                    <div className="container grid grid-cols-1 md:grid-cols-2 gap-12">
+                    <div className="container mx-auto grid grid-cols-1 md:grid-cols-2 gap-12">
                         <Card className="border-0 border-l-4 border-accent bg-transparent shadow-none">
                             <CardHeader>
                                 <Lightbulb className="w-10 h-10 text-accent mb-2" />
@@ -90,7 +91,7 @@ export default function AboutPage() {
 
                 {/* Team Section */}
                 <section className="py-24">
-                    <div className="container">
+                    <div className="container mx-auto">
                         <div className="text-center mb-16">
                              <h2 className="font-headline text-4xl md:text-5xl font-bold tracking-tight">Meet the Innovators</h2>
                             <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
@@ -115,3 +116,4 @@ export default function AboutPage() {
         </PublicPageLayout>
     );
 }
+
