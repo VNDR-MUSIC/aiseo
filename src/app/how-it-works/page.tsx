@@ -3,7 +3,10 @@
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { PublicPageLayout } from "@/components/public-page-layout"
-import { ScanText, ArrowRight, Bot, Target, CheckCircle, Database, Milestone } from "lucide-react"
+import { ScanText, ArrowRight, Bot, Target, CheckCircle, Database, Milestone, Lightbulb, Workflow, TestTubeDiagonal } from "lucide-react"
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { useRef } from 'react';
+
 
 const processSteps = [
     {
@@ -12,77 +15,71 @@ const processSteps = [
         description: "Symbi connects to your existing digital assets—your website, social media, product listings, and more. Our AI then performs a comprehensive analysis, understanding your brand's voice, key offerings, and current market positioning. We create a 'Brand DNA' that becomes the foundation for all optimizations."
     },
     {
-        icon: Target,
+        icon: Lightbulb,
         title: "Opportunity Identification",
         description: "Using the Brand DNA, our predictive models scan the digital ecosystem. We identify high-potential keywords, trending user questions on AI assistants, and gaps in your content strategy. We don't just look at what people are searching for now; we predict what they will be asking for tomorrow."
     },
     {
-        icon: Bot,
+        icon: Workflow,
         title: "Automated Optimization (AGO)",
         description: "This is where the magic happens. Symbi automatically generates and refines content, metadata, and structured data snippets tailored for AI consumption. This can range from updating your FAQs to be more conversational for voice search, to generating new blog posts that target emerging trends."
     },
     {
-        icon: Milestone,
+        icon: TestTubeDiagonal,
         title: "Performance Tracking & Iteration",
         description: "Through your real-time dashboard, you can monitor your brand's visibility across different AI platforms. See which questions are driving traffic and how your authority is growing. Our system learns from this feedback, continuously refining its strategy to keep you ahead of the competition."
     }
 ]
 
 export default function HowItWorksPage() {
+    const targetRef = useRef<HTMLDivElement>(null);
+    const { scrollYProgress } = useScroll({
+        target: targetRef,
+        offset: ['start start', 'end start']
+    });
+
+    const scale = useTransform(scrollYProgress, [0, 0.2], [1, 0.8]);
+    const opacity = useTransform(scrollYProgress, [0, 0.2, 0.8], [1, 0.5, 0]);
+
+    const cardsY = useTransform(scrollYProgress, [0.3, 0.9, 1], ['100vh', '0vh', '-100vh']);
+
+
     return (
         <PublicPageLayout>
             <div className="bg-background text-foreground">
-                {/* Hero Section */}
-                <section className="relative min-h-screen flex flex-col justify-center items-center text-center px-4">
-                    <div className="absolute inset-0 w-full h-full overflow-hidden z-0">
-                        <video 
-                            autoPlay 
-                            loop 
-                            muted 
-                            playsInline
-                            className="w-full h-full object-cover"
-                            src="https://adilo.bigcommand.com/a72bb922-ffa8-44d9-9d44-6ca122d078fc.mp4"
-                        />
-                        <div className="absolute inset-0 bg-black/70"></div>
-                    </div>
-                    <div className="container mx-auto relative z-10 px-4">
-                        <h1 className="font-headline text-4xl md:text-6xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-background via-accent to-background">The Engine of AI Dominance</h1>
-                        <p className="mt-4 text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
-                            Symbi is more than a tool—it's an automated intelligence layer for your brand. Discover the four-step process that transforms your digital presence from invisible to indispensable.
-                        </p>
-                    </div>
-                </section>
+                
+                <div ref={targetRef} className="h-[400vh] relative">
+                    <div className="sticky top-0 h-screen flex flex-col items-center justify-center">
+                        {/* Hero Content */}
+                        <motion.div style={{scale, opacity}} className="text-center px-4">
+                            <h1 className="font-headline text-4xl md:text-6xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-background via-accent to-background">The Engine of AI Dominance</h1>
+                            <p className="mt-4 text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
+                                Symbi is more than a tool—it's an automated intelligence layer for your brand. Discover the four-step process that transforms your digital presence from invisible to indispensable.
+                            </p>
+                        </motion.div>
 
-                {/* Process Section */}
-                <section className="py-24">
-                    <div className="container mx-auto px-4">
-                        <div className="relative max-w-2xl mx-auto">
-                            {/* The vertical line */}
-                            <div className="absolute left-10 top-0 h-full w-0.5 bg-border -translate-x-1/2"></div>
-                            
-                            <ul className="space-y-12">
-                                {processSteps.map((step, index) => (
-                                    <li key={index} className="relative pl-20">
-                                        <div className="absolute left-10 top-0 flex items-center justify-center size-20 bg-background border-4 border-border rounded-full -translate-x-1/2">
-                                            <div className="flex items-center justify-center size-14 bg-accent/20 rounded-full">
-                                                <step.icon className="size-8 text-accent" />
+                         {/* Animated Cards */}
+                        <motion.div style={{y: cardsY, opacity: useTransform(scrollYProgress, [0.3, 0.4, 0.9, 1], [0, 1, 1, 0])}} className="absolute top-0 left-0 w-full h-full flex flex-col items-center justify-center gap-8">
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 container">
+                            {processSteps.map((step, index) => (
+                                <Card key={index} className="bg-card/80 backdrop-blur-sm border-accent/20">
+                                    <CardHeader>
+                                        <div className="flex items-center gap-4">
+                                            <div className="bg-accent/20 text-accent p-3 rounded-lg">
+                                                <step.icon className="size-6" />
                                             </div>
+                                            <CardTitle className="font-headline text-xl text-accent">{step.title}</CardTitle>
                                         </div>
-                                        <Card className="bg-card/50 border-border transform transition-transform hover:-translate-y-1 hover:shadow-lg">
-                                            <CardHeader>
-                                                <CardTitle className="font-headline text-2xl text-accent">0{index + 1}. {step.title}</CardTitle>
-                                            </CardHeader>
-                                            <CardContent>
-                                                <p className="text-muted-foreground text-lg">{step.description}</p>
-                                            </CardContent>
-                                        </Card>
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
+                                    </CardHeader>
+                                    <CardContent>
+                                        <p className="text-muted-foreground">{step.description}</p>
+                                    </CardContent>
+                                </Card>
+                            ))}
+                            </div>
+                        </motion.div>
                     </div>
-                </section>
-
+                </div>
 
                 {/* Technology Deep Dive */}
                 <section className="py-24 bg-secondary">
@@ -132,3 +129,5 @@ export default function HowItWorksPage() {
         </PublicPageLayout>
     );
 }
+
+    
