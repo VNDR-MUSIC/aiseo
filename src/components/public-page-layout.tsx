@@ -63,7 +63,7 @@ export function PublicPageLayout({ children }: { children: React.ReactNode }) {
                                 <li><Link href="/how-it-works" className="hover:text-foreground transition">How It Works</Link></li>
                                 <li><Link href="/who-needs-this" className="hover:text-foreground transition">Who Needs This?</Link></li>
                                 <li><Link href="/what-it-means" className="hover:text-foreground transition">What It All Means</Link></li>
-                                <li><Link href="/contact" className="hover:text-foreground transition">Contact</Link></li>
+                                <li><Link href="/symbi" className="hover:text-foreground transition">Learning Center</Link></li>
                             </ul>
                         </div>
                          <div>
