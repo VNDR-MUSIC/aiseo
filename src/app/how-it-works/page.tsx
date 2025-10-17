@@ -3,9 +3,11 @@
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { PublicPageLayout } from "@/components/public-page-layout"
-import { ScanText, ArrowRight, Bot, Target, CheckCircle, Database, Milestone, Lightbulb, Workflow, TestTubeDiagonal } from "lucide-react"
+import { ScanText, Lightbulb, Workflow, TestTubeDiagonal, Database, Bot, CheckCircle } from "lucide-react"
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useRef } from 'react';
+import Image from "next/image";
+import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 
 const processSteps = [
@@ -30,6 +32,9 @@ const processSteps = [
         description: "Through your real-time dashboard, you can monitor your brand's visibility across different AI platforms. See which questions are driving traffic and how your authority is growing. Our system learns from this feedback, continuously refining its strategy to keep you ahead of the competition."
     }
 ]
+
+const underTheHoodImage = PlaceHolderImages.find(p => p.id === 'under-the-hood');
+
 
 export default function HowItWorksPage() {
     const targetRef = useRef<HTMLDivElement>(null);
@@ -83,45 +88,62 @@ export default function HowItWorksPage() {
 
                 {/* Technology Deep Dive */}
                 <section className="py-24 bg-secondary">
-                    <div className="container mx-auto text-center px-4">
-                        <h2 className="font-headline text-4xl md:text-5xl font-bold tracking-tight">Under the Hood</h2>
-                        <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-                            Our platform is built on three core pillars of cutting-edge technology.
-                        </p>
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16">
-                            <Card className="bg-card/50 border-border">
-                                <CardHeader>
-                                    <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-accent/20 mb-4">
-                                        <Database className="size-8 text-accent" />
-                                    </div>
-                                    <CardTitle className="font-headline text-2xl">Proprietary Data Models</CardTitle>
-                                </CardHeader>
-                                <CardContent>
-                                    <p className="text-muted-foreground">We utilize large-scale data models trained on petabytes of search and interaction data, allowing us to understand the subtle nuances of AI algorithms.</p>
-                                </CardContent>
-                            </Card>
-                             <Card className="bg-card/50 border-border">
-                                <CardHeader>
-                                    <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-accent/20 mb-4">
-                                        <Bot className="size-8 text-accent" />
-                                    </div>
-                                    <CardTitle className="font-headline text-2xl">Generative AI Engine</CardTitle>
-                                </CardHeader>
-                                <CardContent>
-                                    <p className="text-muted-foreground">Our generative engine doesn't just write content; it crafts information in the precise format that AI assistants and search engines prefer, maximizing your chances of being featured.</p>
-                                </CardContent>
-                            </Card>
-                             <Card className="bg-card/50 border-border">
-                                <CardHeader>
-                                    <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-accent/20 mb-4">
-                                        <CheckCircle className="size-8 text-accent" />
-                                    </div>
-                                    <CardTitle className="font-headline text-2xl">Real-Time Feedback Loop</CardTitle>
-                                </CardHeader>
-                                <CardContent>
-                                    <p className="text-muted-foreground">Symbi constantly monitors the impact of its optimizations and feeds that data back into the system, creating a powerful 'flywheel effect' of continuous improvement.</p>
-                                </CardContent>
-                            </Card>
+                    <div className="container mx-auto px-4">
+                         <div className="text-center mb-16">
+                            <h2 className="font-headline text-4xl md:text-5xl font-bold tracking-tight">Under the Hood</h2>
+                            <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
+                                Our platform is built on three core pillars of cutting-edge technology.
+                            </p>
+                        </div>
+                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                            <div className="space-y-8">
+                                <Card className="bg-card/50 border-border">
+                                    <CardHeader className="flex flex-row items-center gap-4">
+                                        <div className="flex-shrink-0 flex size-14 items-center justify-center rounded-full bg-accent/20">
+                                            <Database className="size-8 text-accent" />
+                                        </div>
+                                        <div>
+                                            <CardTitle className="font-headline text-2xl">Proprietary Data Models</CardTitle>
+                                            <CardDescription>We utilize large-scale data models trained on petabytes of search and interaction data.</CardDescription>
+                                        </div>
+                                    </CardHeader>
+                                </Card>
+                                <Card className="bg-card/50 border-border">
+                                    <CardHeader className="flex flex-row items-center gap-4">
+                                        <div className="flex-shrink-0 flex size-14 items-center justify-center rounded-full bg-accent/20">
+                                            <Bot className="size-8 text-accent" />
+                                        </div>
+                                        <div>
+                                            <CardTitle className="font-headline text-2xl">Generative AI Engine</CardTitle>
+                                            <CardDescription>Our engine crafts information in the precise format that AI assistants prefer.</CardDescription>
+                                        </div>
+                                    </CardHeader>
+                                </Card>
+                                <Card className="bg-card/50 border-border">
+                                    <CardHeader className="flex flex-row items-center gap-4">
+                                        <div className="flex-shrink-0 flex size-14 items-center justify-center rounded-full bg-accent/20">
+                                            <CheckCircle className="size-8 text-accent" />
+                                        </div>
+                                        <div>
+                                            <CardTitle className="font-headline text-2xl">Real-Time Feedback Loop</CardTitle>
+                                            <CardDescription>Symbi constantly monitors and learns, creating a 'flywheel effect' of continuous improvement.</CardDescription>
+                                        </div>
+                                    </CardHeader>
+                                </Card>
+                            </div>
+                            <div className="relative h-[600px] rounded-2xl overflow-hidden shadow-lg">
+                                {underTheHoodImage && (
+                                    <Image
+                                        src={underTheHoodImage.imageUrl}
+                                        alt="Under the hood technology"
+                                        fill
+                                        style={{objectFit: 'cover'}}
+                                        className="transform transition-transform duration-500 hover:scale-105"
+                                        data-ai-hint={underTheHoodImage.imageHint}
+                                    />
+                                )}
+                                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                            </div>
                         </div>
                     </div>
                 </section>
@@ -130,4 +152,3 @@ export default function HowItWorksPage() {
     );
 }
 
-    

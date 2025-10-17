@@ -65,6 +65,12 @@
       "description": "Image for the Marketing Agency persona",
       "imageUrl": "https://picsum.photos/seed/agency/600/400",
       "imageHint": "marketing meeting"
+    },
+    {
+      "id": "under-the-hood",
+      "description": "Image for the 'Under the Hood' technology section",
+      "imageUrl": "https://picsum.photos/seed/hood/600/800",
+      "imageHint": "server room"
     }
   ]
 }
