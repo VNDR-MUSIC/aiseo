@@ -3,7 +3,7 @@
 import { generateBlogPost, type GenerateBlogPostOutput, type GenerateBlogPostInput } from '@/ai/flows/generate-blog-posts'
 import { z } from 'zod'
 import { getFirestore, collection, addDoc, serverTimestamp } from 'firebase/firestore'
-import { initializeFirebase } from '@/firebase'
+import { initializeFirebase, errorEmitter, FirestorePermissionError } from '@/firebase'
 import { getAuth } from 'firebase/auth'
 
 const schema = z.object({
@@ -56,17 +56,27 @@ export async function createBlogPost(prevState: FormState, formData: FormData): 
     // Save to Firestore
     const { firestore } = initializeFirebase();
     const contentCollection = collection(firestore, 'content');
-    await addDoc(contentCollection, {
+    const newPost = {
         title: result.title,
         body: result.content,
         userId: currentUser.uid,
         createdAt: serverTimestamp(),
-    });
+    };
+
+    addDoc(contentCollection, newPost)
+      .catch((error) => {
+        const permissionError = new FirestorePermissionError({
+          path: contentCollection.path,
+          operation: 'create',
+          requestResourceData: newPost,
+        });
+        errorEmitter.emit('permission-error', permissionError);
+      });
     
     return { data: result, error: null, errors: null }
   } catch (e) {
-    console.error(e)
     const errorMessage = e instanceof Error ? e.message : 'An unexpected error occurred.';
+    // Do not log the error with console.error as it is now handled globally
     return { data: null, error: `An unexpected error occurred while generating the blog post: ${errorMessage}`, errors: null }
   }
 }
