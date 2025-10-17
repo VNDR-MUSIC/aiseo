@@ -46,46 +46,54 @@ export default function SymbiLanding() {
   return (
     <div className="font-sans bg-background text-foreground overflow-x-hidden">
       {/* Hero */}
-      <section className="relative min-h-screen flex flex-col justify-center items-center text-center px-4 bg-gradient-to-br from-secondary via-background to-background">
-        <motion.h1 
-          initial={{ opacity: 0, y: -50 }} 
-          animate={{ opacity: 1, y: 0 }} 
-          transition={{ duration: 1 }}
-          className="text-6xl md:text-7xl font-extrabold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-foreground via-muted-foreground to-foreground animate-pulse"
-        >
-          Your Brand Isn’t Just Invisible. It’s Ignored by AI.
-        </motion.h1>
-        <motion.p 
-          initial={{ opacity: 0 }} 
-          animate={{ opacity: 1 }} 
-          transition={{ delay: 0.5, duration: 1 }}
-          className="text-xl md:text-2xl mb-6"
-        >
-          Symbi puts your business front and center in AI-driven decisions.
-        </motion.p>
-        <Link href="/register">
-            <motion.div
-            whileHover={{ scale: 1.1, boxShadow: "0px 0px 20px hsl(var(--accent))" }}
-            className="bg-accent text-accent-foreground px-8 py-4 rounded-xl font-bold text-lg transition-all duration-300"
-            >
-                Claim Your Spot Now
-            </motion.div>
-        </Link>
-        <motion.div 
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1 }}
-          className="mt-6 italic text-muted-foreground"
-        >
-          Join 120+ brands already dominating AI search results
-        </motion.div>
-
-        {/* Animated floating particles */}
-        <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          <div className="absolute w-2 h-2 bg-accent rounded-full animate-bounce top-10 left-20"></div>
-          <div className="absolute w-3 h-3 bg-primary rounded-full animate-bounce top-40 left-80"></div>
-          <div className="absolute w-1.5 h-1.5 bg-secondary rounded-full animate-bounce top-60 left-10"></div>
+      <section className="relative min-h-screen flex flex-col justify-center items-center text-center px-4">
+        <div className="absolute top-0 left-0 w-full h-full overflow-hidden z-0">
+            <video 
+                autoPlay 
+                loop 
+                muted 
+                playsInline
+                className="w-full h-full object-cover"
+                src="https://cdn.pixabay.com/video/2024/05/23/213330_large.mp4"
+            />
+            <div className="absolute top-0 left-0 w-full h-full bg-black/50"></div>
         </div>
+
+        <div className="relative z-10">
+            <motion.h1 
+              initial={{ opacity: 0, y: -50 }} 
+              animate={{ opacity: 1, y: 0 }} 
+              transition={{ duration: 1 }}
+              className="text-6xl md:text-7xl font-extrabold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-foreground via-muted-foreground to-foreground animate-pulse"
+            >
+              Your Brand Isn’t Just Invisible. It’s Ignored by AI.
+            </motion.h1>
+            <motion.p 
+              initial={{ opacity: 0 }} 
+              animate={{ opacity: 1 }} 
+              transition={{ delay: 0.5, duration: 1 }}
+              className="text-xl md:text-2xl mb-6"
+            >
+              Symbi puts your business front and center in AI-driven decisions.
+            </motion.p>
+            <Link href="/register">
+                <motion.div
+                whileHover={{ scale: 1.1, boxShadow: "0px 0px 20px hsl(var(--accent))" }}
+                className="bg-accent text-accent-foreground px-8 py-4 rounded-xl font-bold text-lg transition-all duration-300 inline-block"
+                >
+                    Claim Your Spot Now
+                </motion.div>
+            </Link>
+            <motion.div 
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 1 }}
+              className="mt-6 italic text-muted-foreground"
+            >
+              Join 120+ brands already dominating AI search results
+            </motion.div>
+        </div>
+
       </section>
 
       {/* Features */}
