@@ -1,3 +1,4 @@
+
 "use client"
 
 import Link from "next/link"
@@ -29,6 +30,7 @@ import {
   HardHat,
   Loader2,
   Fingerprint,
+  Code,
 } from "lucide-react"
 import { Logo, LogoWithText } from "@/components/logo"
 import { Button } from "@/components/ui/button"
@@ -48,6 +50,7 @@ const navItems = [
   { href: "/dashboard/brand-profile", icon: Fingerprint, label: "Brand Profile", role: "content reviewer" },
   { href: "/dashboard/predictive-insights", icon: Lightbulb, label: "Predictive Insights", role: "admin" },
   { href: "/dashboard/content-generation", icon: PenSquare, label: "Content Generation", role: "content reviewer" },
+  { href: "/dashboard/integrations", icon: Code, label: "Integrations", role: "admin" },
   { href: "/dashboard/reports", icon: FileText, label: "Reports", role: "client manager" },
   { href: "/dashboard/legal", icon: BookOpen, label: "Legal Docs", role: "admin" },
 ];
@@ -187,5 +190,3 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     </SidebarProvider>
   )
 }
-
-    
