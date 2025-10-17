@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Bot, Target, TrendingUp } from "lucide-react";
+import { ArrowRight, Bot, Target, TrendingUp, CheckCircle, TrafficCone, BarChart, EyeOff } from "lucide-react";
 import { PublicPageLayout } from "@/components/public-page-layout";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
@@ -12,10 +12,25 @@ const features = [
   { title: "Real-Time AI Dashboard", desc: "Track SEO, GEO, and AGO mentions live with our intuitive dashboard.", icon: TrendingUp },
   { title: "Predictive Insights", desc: "Leverage AI to know what questions and keywords will trend next.", icon: Bot },
   { title: "Automated Content Optimization", desc: "Your digital content automatically evolves to meet AI criteria.", icon: Target },
-  { title: "AI Chatbot & Knowledge Base", desc: "Provide always-on, intelligent support for your clients and customers.", desc_long: "Deploy a fully-featured AI chatbot trained on your business data. Our system builds a comprehensive knowledge base that not only answers customer queries instantly but also serves as a primary source for other AI models, establishing your authority.", icon: TrendingUp },
-  { title: "Legal & Compliance Automation", desc: "Stay ahead of regulations with auto-generated legal frameworks for GDPR & CCPA.", desc_long: "Navigating digital compliance is complex. Symbi provides auto-generated and updated legal documents, including Terms of Service and Privacy Policies, ensuring you remain compliant with evolving international standards like GDPR and CCPA.", icon: Bot },
-  { title: "Cross-Platform Brand Consistency", desc: "Ensure your brand's voice and information are uniform across all AI platforms.", desc_long: "From search engine snippets to voice assistant answers, Symbi synchronizes your brand's key information, ensuring every customer interaction with an AI is consistent, accurate, and on-brand.", icon: Target },
 ];
+
+const painPoints = [
+    {
+        title: "Vanishing Organic Traffic",
+        description: "AI-powered search results answer user questions directly on the results page. This means fewer clicks to your website, even if you rank #1. Your hard-earned traffic is disappearing.",
+        icon: BarChart,
+    },
+    {
+        title: "Losing Brand Control",
+        description: "AI now summarizes, rephrases, and presents your content without your brand's unique voice or context. You're losing control over how your story is told to potential customers.",
+        icon: TrafficCone,
+    },
+    {
+        title: "The New Invisibility",
+        description: "If your business isn't optimized for AI queries and structured answers, you simply won't be chosen as a source. In the age of AI, not being seen means you effectively don't exist.",
+        icon: EyeOff,
+    }
+]
 
 const pricing = [
   { name: "Small Business", price: "$99/mo", features: ["1 Dashboard", "Basic Predictive Insights", "Weekly Content Audits"] },
@@ -104,12 +119,31 @@ export default function SymbiLanding() {
 
         </section>
 
+        {/* Pain Points Section */}
+        <section className="py-24 px-4 bg-secondary text-center">
+            <h2 className="text-5xl font-bold mb-4 bg-gradient-to-r from-foreground via-muted-foreground to-foreground bg-clip-text text-transparent">Why Your Business is Vanishing from the Internet</h2>
+            <p className="text-lg text-muted-foreground mb-16 max-w-3xl mx-auto">
+                The rise of AI search isn't a distant future—it's actively costing you customers right now. Traditional SEO can't keep up. Here's what's happening behind the scenes.
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-7xl mx-auto">
+                {painPoints.map((point, i) => (
+                    <Card key={i} className="bg-card/50 border-border text-left p-6 flex flex-col items-start transform transition-transform hover:-translate-y-2">
+                        <div className="mb-4 bg-accent/20 text-accent p-3 rounded-full w-fit">
+                            <point.icon className="w-8 h-8" />
+                        </div>
+                        <h3 className="text-2xl font-semibold mb-2">{point.title}</h3>
+                        <p className="text-muted-foreground">{point.description}</p>
+                    </Card>
+                ))}
+            </div>
+        </section>
+
         {/* Features */}
         <section className="py-24 px-4 text-center bg-background">
           <h2 className="text-5xl font-bold mb-4 bg-gradient-to-r from-foreground via-muted-foreground to-foreground bg-clip-text text-transparent">The Future of Digital Presence</h2>
           <p className="text-lg text-muted-foreground mb-16 max-w-2xl mx-auto">Traditional SEO is obsolete. Welcome to the era of AGO (AI Generated-content Optimization). Here's everything you need for AI Dominance.</p>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
-            {features.slice(0,3).map((f, i) => (
+            {features.map((f, i) => (
               <motion.div 
                 key={i} 
                 whileHover={{ scale: 1.05, y: -5 }}
@@ -222,22 +256,3 @@ export default function SymbiLanding() {
     </PublicPageLayout>
   );
 };
-
-
-function CheckCircle({ className }: { className?: string }) {
-  return (
-    <svg
-      className={className}
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
-      <polyline points="22 4 12 14.01 9 11.01" />
-    </svg>
-  );
-}
