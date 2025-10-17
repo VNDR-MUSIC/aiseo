@@ -1,0 +1,156 @@
+/**
+ * @fileoverview Firestore Security Rules for Symbi AI Ranking application.
+ *
+ * Core Philosophy:
+ * This ruleset enforces a strict user-ownership model for user-specific data (dashboards, predictive insights, reports).
+ * Roles are used for global collections such as content and legal documents.
+ * Data validation is relaxed for rapid prototyping, focusing on authorization.
+ *
+ * Data Structure:
+ * - /users/{userId}: User profiles, owned by the user.
+ * - /roles/{roleId}: Role definitions (admin, moderator, etc.).
+ * - /users/{userId}/dashboards/{dashboardId}: Dashboards owned by the user.
+ * - /users/{userId}/dashboards/{dashboardId}/predictiveInsights/{predictiveInsightId}: Predictive insights, owned by the user via the dashboard.
+ * - /users/{userId}/dashboards/{dashboardId}/reports/{reportId}: Reports, owned by the user via the dashboard.
+ * - /content/{contentId}: AI-generated content, access controlled via roles.
+ * - /legal_documents/{legalDocumentId}: Legal documents, publicly accessible.
+ *
+ * Key Security Decisions:
+ * - Users can only access their own user document.
+ * - Users can only access dashboards, insights, and reports under their user ID.
+ * - Content and legal documents are publicly readable.
+ * - Role-based access control can be implemented for content.
+ *
+ * Denormalization for Authorization:
+ *  - Future: Consider denormalizing role assignments onto user documents to avoid `get()` calls when checking for admin privileges.
+ *  - Future: For `/content/{contentId}`, a `members` map could be added to control who can edit content.
+ *
+ * Structural Segregation:
+ *  - User-owned data is segregated under `/users/{userId}/...` to simplify ownership checks.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * @description Secures user profiles, ensuring users can only access their own profile.
+     * @path /users/{userId}
+     * @allow (get, update, delete) User 'test_user' with uid 'test_user' can read, update and delete its profile.
+     * @deny (get, update, delete) User 'other_user' with uid 'other_user' cannot access User 'test_user' profile.
+     * @allow (create) User 'test_user' with uid 'test_user' can create its profile.
+     * @deny (create) User 'other_user' with uid 'other_user' cannot create User 'test_user' profile.
+     * @principle Enforces document ownership.
+     */
+    match /users/{userId} {
+      allow get: if isOwner(userId);
+      allow list: if false;
+      allow create: if isSignedIn() && request.auth.uid == userId;
+      allow update: if isOwner(userId) && resource != null;
+      allow delete: if isOwner(userId) && resource != null;
+    }
+
+    /**
+     * @description Secures role definitions.
+     * @path /roles/{roleId}
+     * @allow get: if true;
+     * @allow list: if true;
+     * @deny create: if false;
+     * @deny update: if false;
+     * @deny delete: if false;
+     * @principle Allows public read access to role definitions, but restricts write access.
+     */
+    match /roles/{roleId} {
+      allow get, list: if true;
+      allow create, update, delete: if false;
+    }
+
+    /**
+     * @description Secures dashboards associated with a specific user.
+     * @path /users/{userId}/dashboards/{dashboardId}
+     * @allow (get, update, delete) User 'test_user' with uid 'test_user' can read, update, and delete its own dashboards.
+     * @deny (get, update, delete) User 'other_user' with uid 'other_user' cannot access User 'test_user' dashboards.
+     * @allow (create) User 'test_user' with uid 'test_user' can create dashboards under its user id.
+     * @deny (create) User 'other_user' with uid 'other_user' cannot create dashboards under User 'test_user' user id.
+     * @principle Enforces document ownership for dashboards.
+     */
+    match /users/{userId}/dashboards/{dashboardId} {
+      allow get, list: if isOwner(userId);
+      allow create: if isOwner(userId);
+      allow update: if isOwner(userId) && resource != null;
+      allow delete: if isOwner(userId) && resource != null;
+    }
+
+    /**
+     * @description Secures predictive insights for a specific dashboard, inheriting ownership from the dashboard.
+     * @path /users/{userId}/dashboards/{dashboardId}/predictiveInsights/{predictiveInsightId}
+     * @allow (get, update, delete) User 'test_user' with uid 'test_user' can read, update and delete predictive insights from it's dashboards.
+     * @deny (get, update, delete) User 'other_user' with uid 'other_user' cannot access User 'test_user' predictive insights.
+     * @allow (create) User 'test_user' with uid 'test_user' can create predictive insights under its dashboard.
+     * @deny (create) User 'other_user' with uid 'other_user' cannot create predictive insights under User 'test_user' dashboard.
+     * @principle Enforces document ownership for predictive insights, inheriting it from the parent dashboard.
+     */
+    match /users/{userId}/dashboards/{dashboardId}/predictiveInsights/{predictiveInsightId} {
+      allow get, list: if isOwner(userId);
+      allow create: if isOwner(userId);
+      allow update: if isOwner(userId) && resource != null;
+      allow delete: if isOwner(userId) && resource != null;
+    }
+
+    /**
+     * @description Secures reports for a specific dashboard, inheriting ownership from the dashboard.
+     * @path /users/{userId}/dashboards/{dashboardId}/reports/{reportId}
+     * @allow (get, update, delete) User 'test_user' with uid 'test_user' can read, update and delete reports under its dashboards.
+     * @deny (get, update, delete) User 'other_user' with uid 'other_user' cannot access User 'test_user' reports.
+     * @allow (create) User 'test_user' with uid 'test_user' can create reports under its dashboard.
+     * @deny (create) User 'other_user' with uid 'other_user' cannot create reports under User 'test_user' dashboard.
+     * @principle Enforces document ownership for reports, inheriting it from the parent dashboard.
+     */
+    match /users/{userId}/dashboards/{dashboardId}/reports/{reportId} {
+      allow get, list: if isOwner(userId);
+      allow create: if isOwner(userId);
+      allow update: if isOwner(userId) && resource != null;
+      allow delete: if isOwner(userId) && resource != null;
+    }
+
+    /**
+     * @description Secures AI-generated content (blog posts, knowledge base articles).
+     * @path /content/{contentId}
+     * @allow get: if true;
+     * @allow list: if true;
+     * @deny create: if false; // TODO: Add role-based or membership-based access control
+     * @deny update: if false; // TODO: Add role-based or membership-based access control
+     * @deny delete: if false; // TODO: Add role-based or membership-based access control
+     * @principle Allows public read access to content, but restricts write access (currently disabled).
+     */
+    match /content/{contentId} {
+      allow get, list: if true;
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
+       // TODO: Add role-based or membership-based access control
+    }
+
+    /**
+     * @description Secures legal documents (Terms, Privacy Policy, etc.).
+     * @path /legal_documents/{legalDocumentId}
+     * @allow get: if true;
+     * @allow list: if true;
+     * @deny create: if false;
+     * @deny update: if false;
+     * @deny delete: if false;
+     * @principle Allows public read access to legal documents, but restricts write access.
+     */
+    match /legal_documents/{legalDocumentId} {
+      allow get, list: if true;
+      allow create, update, delete: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return request.auth.uid == userId && isSignedIn();
+    }
+  }
+}
