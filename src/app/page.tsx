@@ -1,3 +1,4 @@
+
 'use client'
 
 import React, { useState, useEffect } from "react";
@@ -85,7 +86,7 @@ const painPoints = [
         icon: EyeOff,
         chart: (
             <ChartContainer config={visibilityChartConfig} className="h-48 w-full">
-                <BarChart accessibilityLayer data={visibilityData} layout="vertical" stackOffset="expand" margin={{ left: -20, top: 10, right: 10, bottom: -10 }}>
+                <BarChart accessibilityLayer data={visibilityData} layout="vertical" stackOffset="expand" margin={{ left: 0, top: 10, right: 10, bottom: -10 }}>
                      <XAxis type="number" hide={true} />
                      <YAxis dataKey="year" type="category" tickLine={false} axisLine={false} tickMargin={8} fontSize={12} />
                      <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="line" />} />
@@ -106,7 +107,7 @@ const painPoints = [
         icon: LineChartIcon,
         chart: (
             <ChartContainer config={analyticsChartConfig} className="h-48 w-full">
-                <BarChart accessibilityLayer data={analyticsData} layout="vertical" stackOffset="expand" margin={{ left: 0, top: 10, right: 10, bottom: -10 }}>
+                <BarChart accessibilityLayer data={analyticsData} layout="vertical" stackOffset="expand" margin={{ left: -20, top: 10, right: 10, bottom: -10 }}>
                     <XAxis type="number" hide={true} />
                     <YAxis dataKey="metric" type="category" hide={true} />
                     <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel indicator="line" />} />
@@ -361,5 +362,3 @@ export default function SymbiLanding() {
     </PublicPageLayout>
   );
 };
-
-    
