@@ -18,6 +18,12 @@ import { useAuth, useUser } from "@/firebase";
 import { initiateEmailSignIn } from "@/firebase/non-blocking-login";
 import { useToast } from "@/hooks/use-toast";
 import { Loader2 } from "lucide-react";
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Login',
+  description: 'Access your Symbi AI dashboard to manage your AI visibility, track performance, and generate content.',
+}
 
 
 const GoogleIcon = () => (

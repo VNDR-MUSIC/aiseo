@@ -10,6 +10,13 @@ import {
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { LogoWithText } from "@/components/logo"
+import type { Metadata } from 'next'
+
+export const metadata: Metadata = {
+  title: 'Forgot Password',
+  description: 'Reset your password for Symbi AI.',
+}
+
 
 export default function ForgotPasswordPage() {
   return (

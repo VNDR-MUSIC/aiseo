@@ -24,6 +24,12 @@ import {
 } from 'firebase/auth';
 import { useToast } from "@/hooks/use-toast";
 import { Loader2 } from "lucide-react";
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Sign Up',
+  description: 'Create your Symbi AI account to start optimizing your brand for AI search, track your visibility, and generate on-brand content.',
+}
 
 // Helper to get a user-friendly error message from a FirebaseError
 function getAuthErrorMessage(error: FirebaseError): string {

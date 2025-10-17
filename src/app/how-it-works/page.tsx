@@ -4,6 +4,13 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { PublicPageLayout } from "@/components/public-page-layout"
 import { ScanText, ArrowRight, Bot, Target, CheckCircle, Database, Milestone } from "lucide-react"
+import type { Metadata } from 'next'
+
+export const metadata: Metadata = {
+  title: 'How It Works',
+  description: 'Discover the four-step process behind Symbi AI. Learn how we use data ingestion, opportunity identification, and automated optimization to transform your digital presence.',
+}
+
 
 const processSteps = [
     {
