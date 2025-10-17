@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { LogoWithText } from "./logo";
 import { Button } from "./ui/button";
+import { LifetimeDealPopup } from "./lifetime-deal-popup";
 
 export function PublicPageLayout({ children }: { children: React.ReactNode }) {
     return (
@@ -74,6 +75,7 @@ export function PublicPageLayout({ children }: { children: React.ReactNode }) {
                     </div>
                 </div>
             </footer>
+            <LifetimeDealPopup />
         </div>
     );
 }
