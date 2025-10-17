@@ -35,6 +35,36 @@
       "description": "Hero image for the 'About Us' page",
       "imageUrl": "https://picsum.photos/seed/about-hero/1200/600",
       "imageHint": "office team"
+    },
+    {
+      "id": "persona-saas",
+      "description": "Image for the SaaS Company persona",
+      "imageUrl": "https://picsum.photos/seed/saas/600/400",
+      "imageHint": "software dashboard"
+    },
+    {
+      "id": "persona-ecommerce",
+      "description": "Image for the E-commerce Brand persona",
+      "imageUrl": "https://picsum.photos/seed/ecommerce/600/400",
+      "imageHint": "online shopping"
+    },
+    {
+      "id": "persona-local",
+      "description": "Image for the Local Service Business persona",
+      "imageUrl": "https://picsum.photos/seed/localbiz/600/400",
+      "imageHint": "local store"
+    },
+    {
+      "id": "persona-publisher",
+      "description": "Image for the Content Publisher persona",
+      "imageUrl": "https://picsum.photos/seed/publisher/600/400",
+      "imageHint": "digital article"
+    },
+    {
+      "id": "persona-agency",
+      "description": "Image for the Marketing Agency persona",
+      "imageUrl": "https://picsum.photos/seed/agency/600/400",
+      "imageHint": "marketing meeting"
     }
   ]
 }
