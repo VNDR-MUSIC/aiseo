@@ -60,7 +60,7 @@ const navItems = [
 const secondaryNavItems = [
     { href: "/how-it-works", icon: HardHat, label: "How It Works" },
     { href: "/about", icon: Building, label: "About Us" },
-    { href: "/what-it-means", icon: HelpCircle, label: "What It Means" },
+    { href: "/symbi", icon: HelpCircle, label: "Learning Center" },
 ]
 
 const userRoles: Record<string, string[]> = {
