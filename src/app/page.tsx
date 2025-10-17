@@ -4,24 +4,29 @@ import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { ArrowRight, Bot, Target, TrendingUp } from "lucide-react";
+import { PublicPageLayout } from "@/components/public-page-layout";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 const features = [
-  { title: "Real-Time AI Dashboard", desc: "Track SEO, GEO, AGO mentions live." },
-  { title: "Predictive Insights", desc: "Know what AI will ask next." },
-  { title: "Automated Content Optimization", desc: "Your content evolves automatically." },
-  { title: "AI Chatbot & Knowledge Base", desc: "Always-on support for clients." },
-  { title: "Legal & Compliance Automation", desc: "GDPR & CCPA ready." },
+  { title: "Real-Time AI Dashboard", desc: "Track SEO, GEO, and AGO mentions live with our intuitive dashboard.", icon: TrendingUp },
+  { title: "Predictive Insights", desc: "Leverage AI to know what questions and keywords will trend next.", icon: Bot },
+  { title: "Automated Content Optimization", desc: "Your digital content automatically evolves to meet AI criteria.", icon: Target },
+  { title: "AI Chatbot & Knowledge Base", desc: "Provide always-on, intelligent support for your clients and customers.", desc_long: "Deploy a fully-featured AI chatbot trained on your business data. Our system builds a comprehensive knowledge base that not only answers customer queries instantly but also serves as a primary source for other AI models, establishing your authority.", icon: TrendingUp },
+  { title: "Legal & Compliance Automation", desc: "Stay ahead of regulations with auto-generated legal frameworks for GDPR & CCPA.", desc_long: "Navigating digital compliance is complex. Symbi provides auto-generated and updated legal documents, including Terms of Service and Privacy Policies, ensuring you remain compliant with evolving international standards like GDPR and CCPA.", icon: Bot },
+  { title: "Cross-Platform Brand Consistency", desc: "Ensure your brand's voice and information are uniform across all AI platforms.", desc_long: "From search engine snippets to voice assistant answers, Symbi synchronizes your brand's key information, ensuring every customer interaction with an AI is consistent, accurate, and on-brand.", icon: Target },
 ];
 
 const pricing = [
-  { name: "Small Business", price: "$99/mo" },
-  { name: "Mid-Market", price: "$499/mo" },
-  { name: "Enterprise", price: "$1,499/mo" },
+  { name: "Small Business", price: "$99/mo", features: ["1 Dashboard", "Basic Predictive Insights", "Weekly Content Audits"] },
+  { name: "Mid-Market", price: "$499/mo", features: ["5 Dashboards", "Advanced Predictive Insights", "Daily Content Audits", "AI Chatbot"] },
+  { name: "Enterprise", price: "$1,499/mo", features: ["Unlimited Dashboards", "Full Predictive Suite", "Real-time Content Optimization", "Dedicated Support"] },
 ];
 
 const testimonials = [
-  { name: "Jane D., SaaS CEO", text: "Symbi put our brand in front of the right AI queries—sales increased 30% in 60 days." },
-  { name: "Mark T., Marketing Director", text: "Our AI visibility skyrocketed. Symbi is a game-changer!" },
+  { name: "Jane D., SaaS CEO", text: "Symbi put our brand in front of the right AI queries—sales increased 30% in 60 days. It's an essential tool for modern visibility." },
+  { name: "Mark T., Marketing Director", text: "Our AI visibility skyrocketed. We're now capturing a market we didn't even know we were missing. Symbi is a game-changer!" },
+  { name: "Emily R., E-commerce Owner", text: "The automated content optimization is incredible. Our product descriptions are now ranking in AI-driven shopping assistants, driving significant organic traffic." },
 ];
 
 export default function SymbiLanding() {
@@ -40,127 +45,199 @@ export default function SymbiLanding() {
     const h = Math.floor(sec / 3600);
     const m = Math.floor((sec % 3600) / 60);
     const s = sec % 60;
-    return `${h}h ${m}m ${s}s`;
+    return `${h.toString().padStart(2, '0')}h ${m.toString().padStart(2, '0')}m ${s.toString().padStart(2, '0')}s`;
   };
 
   return (
-    <div className="font-sans bg-background text-foreground overflow-x-hidden">
-      {/* Hero */}
-      <section className="relative min-h-screen flex flex-col justify-center items-center text-center px-4">
-        <div className="absolute top-0 left-0 w-full h-full overflow-hidden z-0">
-            <video 
-                autoPlay 
-                loop 
-                muted 
-                playsInline
-                className="w-full h-full object-cover"
-                src="https://cdn.pixabay.com/video/2024/05/23/213330_large.mp4"
-            />
-            <div className="absolute top-0 left-0 w-full h-full bg-black/50"></div>
-        </div>
+    <PublicPageLayout>
+      <div className="font-sans bg-background text-foreground overflow-x-hidden">
+        {/* Hero */}
+        <section className="relative min-h-screen flex flex-col justify-center items-center text-center px-4">
+          <div className="absolute top-0 left-0 w-full h-full overflow-hidden z-0">
+              <video 
+                  autoPlay 
+                  loop 
+                  muted 
+                  playsInline
+                  className="w-full h-full object-cover"
+                  src="https://cdn.pixabay.com/video/2024/05/23/213330_large.mp4"
+              />
+              <div className="absolute top-0 left-0 w-full h-full bg-black/70"></div>
+          </div>
 
-        <div className="relative z-10">
-            <motion.h1 
-              initial={{ opacity: 0, y: -50 }} 
-              animate={{ opacity: 1, y: 0 }} 
-              transition={{ duration: 1 }}
-              className="text-6xl md:text-7xl font-extrabold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-foreground via-accent to-foreground animate-pulse"
-            >
-              Your Brand Isn’t Just Invisible.<br />It’s Ignored by AI.
-            </motion.h1>
-            <motion.p 
-              initial={{ opacity: 0 }} 
-              animate={{ opacity: 1 }} 
-              transition={{ delay: 0.5, duration: 1 }}
-              className="text-xl md:text-2xl mb-6"
-            >
-              Symbi puts your business front and center in AI-driven decisions.
-            </motion.p>
-            <Link href="/register">
-                <motion.div
-                whileHover={{ scale: 1.1, boxShadow: "0px 0px 20px hsl(var(--accent))" }}
-                className="bg-accent text-accent-foreground px-8 py-4 rounded-xl font-bold text-lg transition-all duration-300 inline-block"
-                >
-                    Claim Your Spot Now
-                </motion.div>
-            </Link>
-            <motion.div 
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 1 }}
-              className="mt-6 italic text-muted-foreground"
-            >
-              Join 120+ brands already dominating AI search results
-            </motion.div>
-        </div>
-
-      </section>
-
-      {/* Features */}
-      <section className="py-20 px-4 text-center bg-background">
-        <h2 className="text-5xl font-bold mb-12 bg-gradient-to-r from-foreground via-muted-foreground to-foreground bg-clip-text text-transparent">Everything You Need for AI Dominance</h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-          {features.map((f, i) => (
-            <motion.div 
-              key={i} 
-              whileHover={{ scale: 1.05, boxShadow: "0px 0px 25px hsl(var(--accent))" }}
-              className="p-8 bg-gradient-to-tl from-card via-secondary to-card rounded-2xl cursor-pointer transition"
-            >
-              <h3 className="text-2xl font-semibold mb-2">{f.title}</h3>
-              <p>{f.desc}</p>
-            </motion.div>
-          ))}
-        </div>
-      </section>
-
-      {/* Pricing */}
-      <section className="py-20 px-4 text-center bg-secondary">
-        <h2 className="text-5xl font-bold mb-12 text-transparent bg-clip-text bg-gradient-to-r from-foreground via-muted-foreground to-foreground">Start Today, Be Seen Tomorrow</h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-          {pricing.map((p, i) => (
-            <motion.div
-              key={i}
-              whileHover={{ scale: 1.05, boxShadow: "0px 0px 30px hsl(var(--accent))" }}
-              className="p-8 bg-card rounded-2xl transition cursor-pointer"
-            >
-              <h3 className="text-2xl font-semibold mb-2">{p.name}</h3>
-              <p className="text-3xl font-bold">{p.price}</p>
+          <div className="relative z-10">
+              <motion.h1 
+                initial={{ opacity: 0, y: -50 }} 
+                animate={{ opacity: 1, y: 0 }} 
+                transition={{ duration: 1 }}
+                className="text-6xl md:text-7xl font-extrabold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-background via-accent to-background animate-pulse"
+              >
+                Your Brand Isn’t Just Invisible.
+                <br />
+                It’s Ignored by AI.
+              </motion.h1>
+              <motion.p 
+                initial={{ opacity: 0 }} 
+                animate={{ opacity: 1 }} 
+                transition={{ delay: 0.5, duration: 1 }}
+                className="text-xl md:text-2xl mb-8 max-w-3xl mx-auto text-muted-foreground"
+              >
+                In the new age of AI-driven search and digital assistants, being second is being last. Symbi puts your business front and center in AI-driven decisions, ensuring you're not just seen, but recommended.
+              </motion.p>
               <Link href="/register">
-                <Button className="mt-6 bg-accent text-accent-foreground px-6 py-3 rounded-xl hover:bg-accent/80 transition">Reserve My Spot</Button>
+                  <motion.div
+                  whileHover={{ scale: 1.1, boxShadow: "0px 0px 20px hsl(var(--accent))" }}
+                  className="bg-accent text-accent-foreground px-8 py-4 rounded-xl font-bold text-lg transition-all duration-300 inline-block"
+                  >
+                      Claim Your Spot Now
+                  </motion.div>
               </Link>
-            </motion.div>
-          ))}
-        </div>
-        <p className="mt-6 italic text-muted-foreground">Limited Launch Discount Ends In: {formatTime(timeLeft)}</p>
-      </section>
+              <motion.div 
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 1 }}
+                className="mt-6 italic text-muted-foreground"
+              >
+                Join 120+ brands already dominating AI search results
+              </motion.div>
+          </div>
 
-      {/* Testimonials */}
-      <section className="py-20 px-4 text-center bg-gradient-to-r from-background via-secondary to-background">
-        <h2 className="text-5xl font-bold mb-12 text-transparent bg-clip-text bg-gradient-to-r from-foreground via-muted-foreground to-foreground">What Early Adopters Say</h2>
-        <div className="max-w-4xl mx-auto space-y-8">
-          {testimonials.map((t, i) => (
-            <motion.div 
-              key={i} 
-              whileHover={{ scale: 1.02, boxShadow: "0px 0px 20px hsl(var(--accent))" }}
-              className="bg-card p-8 rounded-2xl transition"
-            >
-              <p className="italic">"{t.text}"</p>
-              <p className="mt-2 font-bold">- {t.name}</p>
-            </motion.div>
-          ))}
-        </div>
-      </section>
+        </section>
 
-      {/* Footer */}
-      <footer className="py-10 bg-background text-center text-muted-foreground">
-        <p>© 2025 Symbi. All rights reserved.</p>
-        <div className="flex justify-center space-x-6 mt-4">
-          <Link href="/what-it-means" className="hover:text-foreground transition">What It All Means</Link>
-          <Link href="#" className="hover:text-foreground transition">Terms & Conditions</Link>
-          <Link href="#" className="hover:text-foreground transition">Privacy Policy</Link>
-          <Link href="#" className="hover:text-foreground transition">Contact</Link>
-        </div>
-      </footer>
-    </div>
+        {/* Features */}
+        <section className="py-24 px-4 text-center bg-background">
+          <h2 className="text-5xl font-bold mb-4 bg-gradient-to-r from-foreground via-muted-foreground to-foreground bg-clip-text text-transparent">The Future of Digital Presence</h2>
+          <p className="text-lg text-muted-foreground mb-16 max-w-2xl mx-auto">Traditional SEO is obsolete. Welcome to the era of AGO (AI Generated-content Optimization). Here's everything you need for AI Dominance.</p>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+            {features.slice(0,3).map((f, i) => (
+              <motion.div 
+                key={i} 
+                whileHover={{ scale: 1.05, y: -5 }}
+                className="p-8 bg-gradient-to-br from-card via-card to-accent/10 rounded-2xl cursor-pointer transition-transform duration-300 border border-border text-left"
+              >
+                <div className="mb-4 bg-accent/20 text-accent p-3 rounded-full w-fit">
+                    <f.icon className="w-6 h-6" />
+                </div>
+                <h3 className="text-2xl font-semibold mb-2">{f.title}</h3>
+                <p className="text-muted-foreground">{f.desc}</p>
+              </motion.div>
+            ))}
+          </div>
+          <div className="mt-10 text-center">
+            <Link href="/how-it-works">
+                <Button variant="link" className="text-accent text-lg">
+                    See how it works <ArrowRight className="ml-2" />
+                </Button>
+            </Link>
+          </div>
+        </section>
+
+        {/* How It Works simplified */}
+        <section className="py-24 px-4 bg-secondary">
+          <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+            <div>
+              <h2 className="text-5xl font-bold mb-6 text-transparent bg-clip-text bg-gradient-to-r from-foreground via-muted-foreground to-foreground">From Data to Dominance</h2>
+              <p className="text-lg text-muted-foreground mb-8">
+                Symbi continuously analyzes your digital footprint, identifies opportunities for AI visibility, and automates the optimizations needed to place you at the top of AI-generated results. It's a seamless, three-step cycle: Analyze, Optimize, Dominate.
+              </p>
+              <ul className="space-y-4">
+                <li className="flex items-center gap-4">
+                  <CheckCircle className="w-6 h-6 text-accent" />
+                  <span className="text-lg">Connect your digital assets in minutes.</span>
+                </li>
+                <li className="flex items-center gap-4">
+                  <CheckCircle className="w-6 h-6 text-accent" />
+                  <span className="text-lg">Our AI finds and prioritizes optimization opportunities.</span>
+                </li>
+                <li className="flex items-center gap-4">
+                  <CheckCircle className="w-6 h-6 text-accent" />
+                  <span className="text-lg">Watch your brand become an AI-preferred authority.</span>
+                </li>
+              </ul>
+              <Link href="/how-it-works" className="mt-8 inline-block">
+                <Button size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">
+                    Explore The Technology
+                </Button>
+              </Link>
+            </div>
+            <div>
+              <Card className="transform transition-transform duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-accent/20">
+                <CardHeader>
+                    <CardTitle>The Symbi Flywheel</CardTitle>
+                </CardHeader>
+                <CardContent>
+                    <img src="https://picsum.photos/seed/flywheel/600/500" alt="Symbi Flywheel" data-ai-hint="abstract diagram" className="rounded-lg shadow-lg" />
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        </section>
+
+        {/* Pricing */}
+        <section className="py-24 px-4 text-center bg-background">
+          <h2 className="text-5xl font-bold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-foreground via-muted-foreground to-foreground">Start Today, Be Seen Tomorrow</h2>
+          <p className="text-lg text-muted-foreground mb-12">Limited Launch Discount Ends In: <span className="text-accent font-mono">{formatTime(timeLeft)}</span></p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            {pricing.map((p, i) => (
+              <motion.div
+                key={i}
+                whileHover={{ scale: 1.05, boxShadow: "0px 0px 30px hsl(var(--accent))" }}
+                className={`p-8 bg-card rounded-2xl transition cursor-pointer border-2 ${i === 1 ? 'border-accent' : 'border-border'}`}
+              >
+                <h3 className="text-2xl font-semibold mb-2">{p.name}</h3>
+                <p className="text-4xl font-bold mb-6">{p.price}</p>
+                <ul className="text-left space-y-3 text-muted-foreground mb-8">
+                  {p.features.map(f => (
+                    <li key={f} className="flex items-center gap-3">
+                      <CheckCircle className="w-5 h-5 text-accent flex-shrink-0" />
+                      <span>{f}</span>
+                    </li>
+                  ))}
+                </ul>
+                <Link href="/register">
+                  <Button className={`w-full py-3 rounded-xl transition ${i === 1 ? 'bg-accent text-accent-foreground hover:bg-accent/90' : 'bg-secondary text-secondary-foreground hover:bg-secondary/80'}`}>Reserve My Spot</Button>
+                </Link>
+              </motion.div>
+            ))}
+          </div>
+        </section>
+
+        {/* Testimonials */}
+        <section className="py-24 px-4 text-center bg-secondary">
+          <h2 className="text-5xl font-bold mb-12 text-transparent bg-clip-text bg-gradient-to-r from-foreground via-muted-foreground to-foreground">What Early Adopters Say</h2>
+          <div className="max-w-4xl mx-auto space-y-8">
+            {testimonials.map((t, i) => (
+              <motion.div 
+                key={i} 
+                whileHover={{ scale: 1.02, boxShadow: "0px 0px 20px hsl(var(--accent))" }}
+                className="bg-card p-8 rounded-2xl transition border border-border"
+              >
+                <p className="text-xl italic">"{t.text}"</p>
+                <p className="mt-4 font-bold text-accent">- {t.name}</p>
+              </motion.div>
+            ))}
+          </div>
+        </section>
+      </div>
+    </PublicPageLayout>
   );
 };
+
+
+function CheckCircle({ className }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+      <polyline points="22 4 12 14.01 9 11.01" />
+    </svg>
+  );
+}

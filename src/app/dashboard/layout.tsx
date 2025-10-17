@@ -25,6 +25,8 @@ import {
   Settings,
   User,
   HelpCircle,
+  Building,
+  HardHat,
 } from "lucide-react"
 import { Logo, LogoWithText } from "@/components/logo"
 import { Button } from "@/components/ui/button"
@@ -47,8 +49,13 @@ const navItems = [
   { href: "/dashboard/content-generation", icon: PenSquare, label: "Content Generation", role: "content reviewer" },
   { href: "/dashboard/reports", icon: FileText, label: "Reports", role: "client manager" },
   { href: "/dashboard/legal", icon: BookOpen, label: "Legal Docs", role: "admin" },
-  { href: "/what-it-means", icon: HelpCircle, label: "What It Means", role: "admin" },
 ];
+
+const secondaryNavItems = [
+    { href: "/how-it-works", icon: HardHat, label: "How It Works" },
+    { href: "/about", icon: Building, label: "About Us" },
+    { href: "/what-it-means", icon: HelpCircle, label: "What It Means" },
+]
 
 const userRoles: Record<string, string[]> = {
     'admin': ['admin', 'content reviewer', 'client manager', 'moderator'],
@@ -96,6 +103,25 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                 </SidebarMenuButton>
               </SidebarMenuItem>
             ))}
+          </SidebarMenu>
+          <SidebarMenu className="mt-auto">
+             {secondaryNavItems.map((item) => (
+                <SidebarMenuItem key={item.href}>
+                    <SidebarMenuButton
+                    asChild
+                    isActive={pathname === item.href}
+                    tooltip={{
+                        children: item.label,
+                        className: "bg-card border-border shadow-lg",
+                    }}
+                    >
+                    <Link href={item.href}>
+                        <item.icon />
+                        <span>{item.label}</span>
+                    </Link>
+                    </SidebarMenuButton>
+                </SidebarMenuItem>
+                ))}
           </SidebarMenu>
         </SidebarContent>
         <SidebarFooter className="p-2">

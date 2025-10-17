@@ -5,6 +5,36 @@
       "description": "Placeholder for user avatar",
       "imageUrl": "https://picsum.photos/seed/user-avatar/100/100",
       "imageHint": "person portrait"
+    },
+    {
+      "id": "team-member-1",
+      "description": "Placeholder for a team member",
+      "imageUrl": "https://picsum.photos/seed/tm1/300/300",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "team-member-2",
+      "description": "Placeholder for a team member",
+      "imageUrl": "https://picsum.photos/seed/tm2/300/300",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "team-member-3",
+      "description": "Placeholder for a team member",
+      "imageUrl": "https://picsum.photos/seed/tm3/300/300",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "how-it-works-hero",
+      "description": "Hero image for the 'How It Works' page",
+      "imageUrl": "https://picsum.photos/seed/hiw-hero/1200/600",
+      "imageHint": "technology abstract"
+    },
+    {
+      "id": "about-us-hero",
+      "description": "Hero image for the 'About Us' page",
+      "imageUrl": "https://picsum.photos/seed/about-hero/1200/600",
+      "imageHint": "office team"
     }
   ]
 }
