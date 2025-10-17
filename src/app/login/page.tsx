@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from "next/link";
@@ -15,16 +16,9 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { LogoWithText } from "@/components/logo";
 import { useAuth, useUser } from "@/firebase";
-import { initiateEmailSignIn } from "@/firebase/non-blocking-login";
+import { initiateEmailSignIn, initiateGoogleSignIn } from "@/firebase/non-blocking-login";
 import { useToast } from "@/hooks/use-toast";
 import { Loader2 } from "lucide-react";
-import type { Metadata } from 'next';
-
-export const metadata: Metadata = {
-  title: 'Login',
-  description: 'Access your Symbi AI dashboard to manage your AI visibility, track performance, and generate content.',
-}
-
 
 const GoogleIcon = () => (
     <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" className="size-4 mr-2">
@@ -51,6 +45,7 @@ export default function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
+  const [socialLoading, setSocialLoading] = useState(false);
   const auth = useAuth();
   const router = useRouter();
   const { toast } = useToast();
@@ -76,6 +71,12 @@ export default function LoginPage() {
     });
   };
 
+  const handleGoogleLogin = () => {
+    setSocialLoading(true);
+    initiateGoogleSignIn(auth, () => {
+      setSocialLoading(false);
+    });
+  };
 
   if (isUserLoading || user) {
     return (
@@ -108,7 +109,7 @@ export default function LoginPage() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                disabled={loading}
+                disabled={loading || socialLoading}
               />
             </div>
             <div className="grid gap-2">
@@ -127,10 +128,10 @@ export default function LoginPage() {
                 required 
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                disabled={loading}
+                disabled={loading || socialLoading}
               />
             </div>
-            <Button type="submit" className="w-full bg-accent hover:bg-accent/90 text-accent-foreground" disabled={loading}>
+            <Button type="submit" className="w-full bg-accent hover:bg-accent/90 text-accent-foreground" disabled={loading || socialLoading}>
               {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
               Login
             </Button>
@@ -145,8 +146,11 @@ export default function LoginPage() {
               </div>
             </div>
             <div className="grid grid-cols-2 gap-4">
-              <Button variant="outline" disabled={loading}><GoogleIcon />Google</Button>
-              <Button variant="outline" disabled={loading}><LinkedInIcon/>LinkedIn</Button>
+              <Button variant="outline" onClick={handleGoogleLogin} disabled={loading || socialLoading}>
+                {socialLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <GoogleIcon />}
+                Google
+              </Button>
+              <Button variant="outline" disabled={true}><LinkedInIcon/>LinkedIn</Button>
             </div>
           </form>
           <div className="mt-4 text-center text-sm">
@@ -160,3 +164,5 @@ export default function LoginPage() {
     </div>
   )
 }
+
+    
