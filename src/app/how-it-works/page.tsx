@@ -8,22 +8,22 @@ import { ScanText, ArrowRight, Bot, Target, CheckCircle, Database, Milestone } f
 const processSteps = [
     {
         icon: ScanText,
-        title: "1. Data Ingestion & Analysis",
+        title: "Data Ingestion & Analysis",
         description: "Symbi connects to your existing digital assets—your website, social media, product listings, and more. Our AI then performs a comprehensive analysis, understanding your brand's voice, key offerings, and current market positioning. We create a 'Brand DNA' that becomes the foundation for all optimizations."
     },
     {
         icon: Target,
-        title: "2. Opportunity Identification",
+        title: "Opportunity Identification",
         description: "Using the Brand DNA, our predictive models scan the digital ecosystem. We identify high-potential keywords, trending user questions on AI assistants, and gaps in your content strategy. We don't just look at what people are searching for now; we predict what they will be asking for tomorrow."
     },
     {
         icon: Bot,
-        title: "3. Automated Optimization (AGO)",
+        title: "Automated Optimization (AGO)",
         description: "This is where the magic happens. Symbi automatically generates and refines content, metadata, and structured data snippets tailored for AI consumption. This can range from updating your FAQs to be more conversational for voice search, to generating new blog posts that target emerging trends."
     },
     {
         icon: Milestone,
-        title: "4. Performance Tracking & Iteration",
+        title: "Performance Tracking & Iteration",
         description: "Through your real-time dashboard, you can monitor your brand's visibility across different AI platforms. See which questions are driving traffic and how your authority is growing. Our system learns from this feedback, continuously refining its strategy to keep you ahead of the competition."
     }
 ]
@@ -56,25 +56,33 @@ export default function HowItWorksPage() {
                 {/* Process Section */}
                 <section className="py-24">
                     <div className="container mx-auto px-4">
-                        <div className="max-w-4xl mx-auto">
-                            <ul className="space-y-16">
+                        <div className="relative max-w-2xl mx-auto">
+                            {/* The vertical line */}
+                            <div className="absolute left-10 top-0 h-full w-0.5 bg-border -translate-x-1/2"></div>
+                            
+                            <ul className="space-y-12">
                                 {processSteps.map((step, index) => (
-                                    <li key={index} className="flex flex-col md:flex-row items-center gap-8 md:gap-12">
-                                        <div className="flex-shrink-0">
-                                            <div className="flex items-center justify-center size-24 rounded-full bg-accent/20 border-2 border-accent/50">
-                                                <step.icon className="size-12 text-accent" />
+                                    <li key={index} className="relative pl-20">
+                                        <div className="absolute left-10 top-0 flex items-center justify-center size-20 bg-background border-4 border-border rounded-full -translate-x-1/2">
+                                            <div className="flex items-center justify-center size-14 bg-accent/20 rounded-full">
+                                                <step.icon className="size-8 text-accent" />
                                             </div>
                                         </div>
-                                        <div>
-                                            <h3 className="font-headline text-3xl font-bold mb-2">{step.title}</h3>
-                                            <p className="text-muted-foreground text-lg">{step.description}</p>
-                                        </div>
+                                        <Card className="bg-card/50 border-border transform transition-transform hover:-translate-y-1 hover:shadow-lg">
+                                            <CardHeader>
+                                                <CardTitle className="font-headline text-2xl text-accent">0{index + 1}. {step.title}</CardTitle>
+                                            </CardHeader>
+                                            <CardContent>
+                                                <p className="text-muted-foreground text-lg">{step.description}</p>
+                                            </CardContent>
+                                        </Card>
                                     </li>
                                 ))}
                             </ul>
                         </div>
                     </div>
                 </section>
+
 
                 {/* Technology Deep Dive */}
                 <section className="py-24 bg-secondary">
