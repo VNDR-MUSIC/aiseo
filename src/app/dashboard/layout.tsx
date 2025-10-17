@@ -32,6 +32,7 @@ import {
   Fingerprint,
   Code,
   BookCopy,
+  UserCog,
 } from "lucide-react"
 import { Logo, LogoWithText } from "@/components/logo"
 import { Button } from "@/components/ui/button"
@@ -175,7 +176,12 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             <DropdownMenuContent side="right" align="start" className="w-56">
                 <DropdownMenuLabel>{user.displayName || user.email}</DropdownMenuLabel>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem><User className="mr-2" /><span>Profile</span></DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                    <Link href="/dashboard/profile">
+                        <UserCog className="mr-2" />
+                        <span>Profile</span>
+                    </Link>
+                </DropdownMenuItem>
                 <DropdownMenuItem><Settings className="mr-2" /><span>Settings</span></DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem onClick={handleLogout}>
