@@ -72,7 +72,9 @@ const userRoles: Record<string, string[]> = {
 
 function hasAccess(itemRole: string, userRole: string): boolean {
     const allowedRoles = userRoles[userRole] || [];
-    return allowedRoles.includes(itemRole);
+    // Every user has access to their own role's features
+    // and we also grant access if the item's role is in the user's allowed roles array
+    return itemRole === userRole || allowedRoles.includes(itemRole);
 }
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
@@ -166,7 +168,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                     </Avatar>
                     <div className="flex flex-col group-data-[collapsible=icon]:hidden">
                         <span className="text-sm font-medium text-foreground">{user.displayName || user.email}</span>
-                        <span className="text-xs text-muted-foreground">{role || 'Loading role...'}</span>
+                        <span className="text-xs text-muted-foreground">{role ? role.charAt(0).toUpperCase() + role.slice(1) : 'Loading role...'}</span>
                     </div>
                 </Button>
             </DropdownMenuTrigger>
