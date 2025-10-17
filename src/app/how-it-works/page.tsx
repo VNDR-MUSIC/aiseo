@@ -33,20 +33,20 @@ export default function HowItWorksPage() {
         <PublicPageLayout>
             <div className="bg-background text-foreground">
                 {/* Hero Section */}
-                <section className="relative py-20 md:py-32 text-center">
+                <section className="relative min-h-screen flex flex-col justify-center items-center text-center px-4">
                     <div className="absolute inset-0 w-full h-full overflow-hidden z-0">
                         <video 
                             autoPlay 
                             loop 
                             muted 
                             playsInline
-                            className="w-full h-full object-cover opacity-20"
+                            className="w-full h-full object-cover"
                             src="https://adilo.bigcommand.com/a72bb922-ffa8-44d9-9d44-6ca122d078fc.mp4"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent"></div>
+                        <div className="absolute inset-0 bg-black/70"></div>
                     </div>
                     <div className="container mx-auto relative z-10 px-4">
-                        <h1 className="font-headline text-4xl md:text-6xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-foreground via-accent to-foreground">The Engine of AI Dominance</h1>
+                        <h1 className="font-headline text-4xl md:text-6xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-background via-accent to-background">The Engine of AI Dominance</h1>
                         <p className="mt-4 text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
                             Symbi is more than a tool—it's an automated intelligence layer for your brand. Discover the four-step process that transforms your digital presence from invisible to indispensable.
                         </p>
