@@ -22,8 +22,8 @@ export type GenerateBlogPostInput = z.infer<typeof GenerateBlogPostInputSchema>;
 
 const GenerateBlogPostOutputSchema = z.object({
   title: z.string().describe('The title of the generated blog post.'),
-  content: z.string().describe('The content of the generated blog post.'),
-  seoRecommendations: z.string().describe('SEO recommendations for the blog post.'),
+  content: z.string().describe('The content of the generated blog post in markdown format.'),
+  seoRecommendations: z.string().describe('SEO recommendations for the blog post in markdown format.'),
 });
 export type GenerateBlogPostOutput = z.infer<typeof GenerateBlogPostOutputSchema>;
 
@@ -38,6 +38,7 @@ const prompt = ai.definePrompt({
   prompt: `You are an expert content creator specializing in generating high-quality blog posts and knowledge base articles with SEO optimization.
 
   You will use the provided topic, keywords, target audience, tone, and length to generate a blog post that is engaging and informative.
+  The output should be in Markdown format.
   You will also provide SEO recommendations to improve search engine rankings.
 
   Topic: {{{topic}}}
@@ -46,9 +47,7 @@ const prompt = ai.definePrompt({
   Tone: {{{tone}}}
   Length: {{{length}}}
 
-  Blog Post Title:
-  Blog Post Content:
-  SEO Recommendations:`, 
+  Generate the blog post now.`,
 });
 
 const generateBlogPostFlow = ai.defineFlow(
