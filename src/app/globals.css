@@ -51,7 +51,7 @@
     --secondary-foreground: 0 0% 98%;
     --muted: 0 0% 15%;
     --muted-foreground: 0 0% 63.9%;
-    --accent: 0 0% 50%;
+    --accent: 277 100% 50%;
     --accent-foreground: 0 0% 98%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
@@ -65,10 +65,10 @@
     --chart-5: 0 0% 40%;
     --sidebar-background: 240 10% 6%;
     --sidebar-foreground: 0 0% 75%;
-    --sidebar-accent: 0 0% 50% / 0.1;
+    --sidebar-accent: 277 100% 50% / 0.1;
     --sidebar-accent-foreground: 0 0% 85%;
     --sidebar-border: 0 0% 15%;
-    --sidebar-ring: 0 0% 50%;
+    --sidebar-ring: 277 100% 50%;
   }
 }
 

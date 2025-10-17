@@ -65,8 +65,8 @@ export default function SymbiLanding() {
         </motion.p>
         <Link href="/register">
             <motion.div
-            whileHover={{ scale: 1.1, boxShadow: "0px 0px 20px hsl(var(--ring))" }}
-            className="bg-primary text-primary-foreground px-8 py-4 rounded-xl font-bold text-lg transition-all duration-300"
+            whileHover={{ scale: 1.1, boxShadow: "0px 0px 20px hsl(var(--accent))" }}
+            className="bg-accent text-accent-foreground px-8 py-4 rounded-xl font-bold text-lg transition-all duration-300"
             >
                 Claim Your Spot Now
             </motion.div>
@@ -95,7 +95,7 @@ export default function SymbiLanding() {
           {features.map((f, i) => (
             <motion.div 
               key={i} 
-              whileHover={{ scale: 1.05, boxShadow: "0px 0px 25px hsl(var(--ring))" }}
+              whileHover={{ scale: 1.05, boxShadow: "0px 0px 25px hsl(var(--accent))" }}
               className="p-8 bg-gradient-to-tl from-card via-secondary to-card rounded-2xl cursor-pointer transition"
             >
               <h3 className="text-2xl font-semibold mb-2">{f.title}</h3>
@@ -112,7 +112,7 @@ export default function SymbiLanding() {
           {pricing.map((p, i) => (
             <motion.div
               key={i}
-              whileHover={{ scale: 1.05, boxShadow: "0px 0px 30px hsl(var(--ring))" }}
+              whileHover={{ scale: 1.05, boxShadow: "0px 0px 30px hsl(var(--accent))" }}
               className="p-8 bg-card rounded-2xl transition cursor-pointer"
             >
               <h3 className="text-2xl font-semibold mb-2">{p.name}</h3>
@@ -133,7 +133,7 @@ export default function SymbiLanding() {
           {testimonials.map((t, i) => (
             <motion.div 
               key={i} 
-              whileHover={{ scale: 1.02, boxShadow: "0px 0px 20px hsl(var(--ring))" }}
+              whileHover={{ scale: 1.02, boxShadow: "0px 0px 20px hsl(var(--accent))" }}
               className="bg-card p-8 rounded-2xl transition"
             >
               <p className="italic">"{t.text}"</p>
