@@ -210,14 +210,18 @@ export default function SymbiLanding() {
               </Link>
             </div>
             <div>
-              <Card className="transform transition-transform duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-accent/20">
-                <CardHeader>
-                    <CardTitle>The Symbi Flywheel</CardTitle>
-                </CardHeader>
-                <CardContent>
-                    <img src="https://picsum.photos/seed/flywheel/600/500" alt="Symbi Flywheel" data-ai-hint="abstract diagram" className="rounded-lg shadow-lg" />
-                </CardContent>
-              </Card>
+                <Card className="transform transition-transform duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-accent/20 overflow-hidden">
+                    <CardContent className="p-0">
+                         <video 
+                            autoPlay 
+                            loop 
+                            muted 
+                            playsInline
+                            className="w-full h-full object-cover"
+                            src="https://adilo.bigcommand.com/a72bb922-ffa8-44d9-9d44-6ca122d078fc.mp4"
+                        />
+                    </CardContent>
+                </Card>
             </div>
           </div>
         </section>
