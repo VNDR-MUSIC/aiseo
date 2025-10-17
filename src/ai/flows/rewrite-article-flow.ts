@@ -109,6 +109,7 @@ const rewriteArticleFlow = ai.defineFlow(
     name: 'rewriteArticleFlow',
     inputSchema: RewriteArticleInputSchema,
     outputSchema: RewriteArticleOutputSchema,
+    tools: [getArticleContent],
   },
   async (input) => {
     // Step 1: Fetch the original article content using the tool
