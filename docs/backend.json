@@ -217,6 +217,47 @@
         "type",
         "content"
       ]
+    },
+    "BrandProfile": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "BrandProfile",
+      "type": "object",
+      "description": "Represents the core identity and voice of a user's brand.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the brand profile."
+        },
+        "userId": {
+          "type": "string",
+          "description": "The ID of the user this brand profile belongs to."
+        },
+        "companyName": {
+          "type": "string",
+          "description": "The name of the company."
+        },
+        "missionStatement": {
+          "type": "string",
+          "description": "The company's mission statement."
+        },
+        "brandVoice": {
+          "type": "string",
+          "description": "Description of the brand's voice and tone (e.g., formal, witty, inspiring)."
+        },
+        "targetAudience": {
+          "type": "string",
+          "description": "Description of the primary target audience."
+        },
+        "keyProducts": {
+          "type": "string",
+          "description": "A summary of key products or services offered."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "companyName"
+      ]
     }
   },
   "auth": {
@@ -358,8 +399,30 @@
             }
           ]
         }
+      },
+      {
+        "path": "/users/{userId}/brandProfile/{profileId}",
+        "definition": {
+          "entityName": "BrandProfile",
+          "schema": {
+            "$ref": "#/backend/entities/BrandProfile"
+          },
+          "description": "Stores the brand profile for a specific user. Path-based ownership for secure access. Only one document per user.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            },
+            {
+              "name": "profileId",
+              "description": "The unique identifier for the brand profile."
+            }
+          ]
+        }
       }
     ],
-    "reasoning": "The Firestore structure is designed to ensure Authorization Independence and support the QAPs (Rules are not Filters).  Authorization Independence is achieved through denormalization; specifically, role assignments are managed through dedicated role collections and can be denormalized into other collections if needed in the future. This avoids the need for `get()` calls in security rules, enabling atomic operations. The design also follows the principle of Structural Segregation, where collections are created based on security needs. All documents within a collection share the same security requirements, simplifying security rules. For data that belongs to a user, a hierarchical path structure `/users/{userId}/dashboards/{dashboardId}` is used to simplify ownership checks.  For collections where different authorization may be needed in the future, consider adding a 'members' map or a dedicated subcollection to manage roles. This structure supports the required QAPs by ensuring that list operations can be securely filtered based on path-based ownership or membership without requiring complex filtering in the rules themselves."
+    "reasoning": "The Firestore structure is designed to ensure Authorization Independence and support the QAPs (Rules are not Filters).  Authorization Independence is achieved through denormalization; specifically, role assignments are managed through dedicated role collections and can be denormalized into other collections if needed in the future. This avoids the need for `get()` calls in security rules, enabling atomic operations. The design also follows the principle of Structural Segregation, where collections are created based on security needs. All documents within a collection share the same security requirements, simplifying security rules. For data that belongs to a user, a hierarchical path structure `/users/{userId}/...` is used to simplify ownership checks. This includes the new `brandProfile` collection. For collections where different authorization may be needed in the future, consider adding a 'members' map or a dedicated subcollection to manage roles. This structure supports the required QAPs by ensuring that list operations can be securely filtered based on path-based ownership or membership without requiring complex filtering in the rules themselves."
   }
 }
+
+    
