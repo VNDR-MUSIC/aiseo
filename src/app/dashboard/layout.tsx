@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { usePathname } from "next/navigation"
+import { usePathname, useRouter } from "next/navigation"
 import Image from "next/image"
 import {
   Sidebar,
@@ -27,21 +27,19 @@ import {
   HelpCircle,
   Building,
   HardHat,
+  Loader2,
 } from "lucide-react"
 import { Logo, LogoWithText } from "@/components/logo"
 import { Button } from "@/components/ui/button"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { PlaceHolderImages } from "@/lib/placeholder-images"
+import { useAuth, useUser } from "@/firebase"
+import { useEffect } from "react"
+import { signOut } from "firebase/auth"
 
 const userAvatar = PlaceHolderImages.find(p => p.id === "user-avatar");
 
-const user = {
-  name: "Admin User",
-  email: "admin@symbi.ai",
-  avatar: userAvatar?.imageUrl || "",
-  role: "admin",
-}
 
 const navItems = [
   { href: "/dashboard", icon: LayoutDashboard, label: "Dashboard", role: "admin" },
@@ -71,6 +69,31 @@ function hasAccess(itemRole: string, userRole: string): boolean {
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const { user, isUserLoading } = useUser();
+  const auth = useAuth();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!isUserLoading && !user) {
+      router.push('/login');
+    }
+  }, [user, isUserLoading, router]);
+
+  const handleLogout = () => {
+    signOut(auth);
+  };
+  
+  // This is a mock role. In a real app, this would come from the user object.
+  const userRole = 'admin'; 
+
+  if (isUserLoading || !user) {
+    return (
+        <div className="flex min-h-screen w-full items-center justify-center">
+            <Loader2 className="h-16 w-16 animate-spin text-accent" />
+        </div>
+    );
+  }
+
 
   return (
     <SidebarProvider>
@@ -86,7 +109,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         </SidebarHeader>
         <SidebarContent className="p-2">
           <SidebarMenu>
-            {navItems.filter(item => hasAccess(item.role, user.role)).map((item) => (
+            {navItems.filter(item => hasAccess(item.role, userRole)).map((item) => (
               <SidebarMenuItem key={item.href}>
                 <SidebarMenuButton
                   asChild
@@ -129,26 +152,24 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             <DropdownMenuTrigger asChild>
                 <Button variant="ghost" className="h-auto w-full justify-start gap-2 p-2 text-left group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0 group-data-[collapsible=icon]:size-10">
                     <Avatar className="size-8">
-                        {user.avatar && <AvatarImage src={user.avatar} alt={user.name} data-ai-hint="person portrait" />}
-                        <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
+                        {user.photoURL ? <AvatarImage src={user.photoURL} alt={user.displayName || user.email || ''} data-ai-hint="person portrait" /> : userAvatar && <AvatarImage src={userAvatar.imageUrl} alt={user.displayName || ''} data-ai-hint="person portrait" />}
+                        <AvatarFallback>{user.displayName ? user.displayName.charAt(0) : user.email?.charAt(0).toUpperCase()}</AvatarFallback>
                     </Avatar>
                     <div className="flex flex-col group-data-[collapsible=icon]:hidden">
-                        <span className="text-sm font-medium text-foreground">{user.name}</span>
+                        <span className="text-sm font-medium text-foreground">{user.displayName || user.email}</span>
                         <span className="text-xs text-muted-foreground">{user.email}</span>
                     </div>
                 </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent side="right" align="start" className="w-56">
-                <DropdownMenuLabel>{user.name}</DropdownMenuLabel>
+                <DropdownMenuLabel>{user.displayName || user.email}</DropdownMenuLabel>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem><User className="mr-2" /><span>Profile</span></DropdownMenuItem>
                 <DropdownMenuItem><Settings className="mr-2" /><span>Settings</span></DropdownMenuItem>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem>
-                    <Link href="/login" className="flex items-center w-full">
-                        <LogOut className="mr-2" />
-                        <span>Log out</span>
-                    </Link>
+                <DropdownMenuItem onClick={handleLogout}>
+                    <LogOut className="mr-2" />
+                    <span>Log out</span>
                 </DropdownMenuItem>
             </DropdownMenuContent>
            </DropdownMenu>

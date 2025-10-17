@@ -1,15 +1,25 @@
-import Link from "next/link"
-import { Button } from "@/components/ui/button"
+'use client';
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { LogoWithText } from "@/components/logo"
+} from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { LogoWithText } from "@/components/logo";
+import { useAuth, useUser } from "@/firebase";
+import { initiateEmailSignIn } from "@/firebase/non-blocking-login";
+import { useToast } from "@/hooks/use-toast";
+import { Loader2 } from "lucide-react";
+import { onAuthStateChanged } from "firebase/auth";
+
 
 const GoogleIcon = () => (
     <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" className="size-4 mr-2">
@@ -33,6 +43,64 @@ const LinkedInIcon = () => (
 
 
 export default function LoginPage() {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [loading, setLoading] = useState(false);
+  const auth = useAuth();
+  const router = useRouter();
+  const { toast } = useToast();
+  const { user, isUserLoading } = useUser();
+
+  useEffect(() => {
+    if (!isUserLoading && user) {
+      router.push('/dashboard');
+    }
+  }, [user, isUserLoading, router]);
+
+  const handleLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email || !password) {
+      toast({ variant: "destructive", title: "Login Failed", description: "Please enter both email and password." });
+      return;
+    }
+    setLoading(true);
+
+    try {
+      // Use non-blocking sign-in and listen for state change
+      initiateEmailSignIn(auth, email, password);
+      
+      // The useEffect hook will handle redirection on successful login.
+      // Here we can add a timeout to handle login errors.
+      const unsubscribe = onAuthStateChanged(auth, (user) => {
+        if (user) {
+          toast({ title: "Login Successful", description: "Welcome back!" });
+          unsubscribe(); // Clean up listener
+        }
+      });
+      
+      // Handle login failure after a timeout
+      setTimeout(() => {
+        if (!auth.currentUser) {
+           toast({ variant: "destructive", title: "Login Failed", description: "Invalid email or password. Please try again." });
+           setLoading(false);
+        }
+      }, 5000); // 5 second timeout
+
+    } catch (error: any) {
+      toast({ variant: "destructive", title: "Login Failed", description: "An unexpected error occurred." });
+      setLoading(false);
+    }
+  };
+
+
+  if (isUserLoading || user) {
+    return (
+        <div className="flex min-h-screen w-full items-center justify-center">
+            <Loader2 className="h-16 w-16 animate-spin text-accent" />
+        </div>
+    );
+  }
+
   return (
     <div className="flex min-h-screen w-full items-center justify-center p-4">
       <Card className="mx-auto max-w-sm w-full shadow-accent/20 shadow-lg">
@@ -46,7 +114,7 @@ export default function LoginPage() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="grid gap-4">
+          <form onSubmit={handleLogin} className="grid gap-4">
             <div className="grid gap-2">
               <Label htmlFor="email">Email</Label>
               <Input
@@ -54,6 +122,9 @@ export default function LoginPage() {
                 type="email"
                 placeholder="m@example.com"
                 required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                disabled={loading}
               />
             </div>
             <div className="grid gap-2">
@@ -66,9 +137,17 @@ export default function LoginPage() {
                   Forgot your password?
                 </Link>
               </div>
-              <Input id="password" type="password" required />
+              <Input 
+                id="password" 
+                type="password" 
+                required 
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                disabled={loading}
+              />
             </div>
-            <Button type="submit" className="w-full bg-accent hover:bg-accent/90 text-accent-foreground">
+            <Button type="submit" className="w-full bg-accent hover:bg-accent/90 text-accent-foreground" disabled={loading}>
+              {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
               Login
             </Button>
             <div className="relative">
@@ -82,10 +161,10 @@ export default function LoginPage() {
               </div>
             </div>
             <div className="grid grid-cols-2 gap-4">
-              <Button variant="outline"><GoogleIcon />Google</Button>
-              <Button variant="outline"><LinkedInIcon/>LinkedIn</Button>
+              <Button variant="outline" disabled={loading}><GoogleIcon />Google</Button>
+              <Button variant="outline" disabled={loading}><LinkedInIcon/>LinkedIn</Button>
             </div>
-          </div>
+          </form>
           <div className="mt-4 text-center text-sm">
             Don&apos;t have an account?{" "}
             <Link href="/register" className="underline">
