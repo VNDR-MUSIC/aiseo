@@ -1,3 +1,4 @@
+
 'use client'
 
 import { useMemo } from 'react';
@@ -32,5 +33,3 @@ export function useBrandProfile() {
 
     return { profile, isLoading, error };
 }
-
-    
