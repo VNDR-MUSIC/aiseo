@@ -6,13 +6,6 @@ import { PublicPageLayout } from "@/components/public-page-layout"
 import { Lightbulb, Map, Search, BrainCircuit, ShieldCheck, Milestone, ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
-import type { Metadata } from 'next'
-
-export const metadata: Metadata = {
-  title: 'What It Means: SEO, GEO, & AGO Explained',
-  description: 'Learn the difference between SEO, GEO, and the future of AI-driven optimization (AGO). Understand why optimizing for AI is critical for your business.',
-}
-
 
 const explanations = [
   {

@@ -8,13 +8,6 @@ import { Button } from "@/components/ui/button"
 import Link from "next/link"
 import Image from "next/image"
 import { PlaceHolderImages } from "@/lib/placeholder-images"
-import type { Metadata } from 'next'
-
-export const metadata: Metadata = {
-  title: 'Who Needs This?',
-  description: 'Find out if Symbi AI is the right fit for your business. We help SaaS companies, e-commerce brands, local businesses, publishers, and marketing agencies dominate AI search.',
-}
-
 
 const heroImage = PlaceHolderImages.find(p => p.id === 'about-us-hero');
 const saasImage = PlaceHolderImages.find(p => p.id === 'persona-saas');

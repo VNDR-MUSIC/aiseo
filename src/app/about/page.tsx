@@ -6,13 +6,6 @@ import { PublicPageLayout } from "@/components/public-page-layout"
 import { Building, Lightbulb, Users, Heart, Zap, Handshake } from "lucide-react"
 import Image from "next/image"
 import { PlaceHolderImages } from "@/lib/placeholder-images"
-import type { Metadata } from 'next'
-
-export const metadata: Metadata = {
-  title: 'About Us',
-  description: 'Learn about the mission, vision, and core principles of Symbi AI. We are dedicated to building the future of digital identity in an AI-first world.',
-}
-
 
 const heroImage = PlaceHolderImages.find(p => p.id === 'about-us-hero');
 
