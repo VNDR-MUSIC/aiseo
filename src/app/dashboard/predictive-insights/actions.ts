@@ -1,6 +1,6 @@
 'use server'
 
-import { generatePredictiveInsights, type GeneratePredictiveInsightsInput } from '@/ai/flows/generate-predictive-insights'
+import { generatePredictiveInsights, type GeneratePredictiveInsightsInput, type GeneratePredictiveInsightsOutput } from '@/ai/flows/generate-predictive-insights'
 
 const seoData = [
   { month: "Jan", organic: 186, paid: 80 },
@@ -31,7 +31,7 @@ const audienceData = [
 ];
 
 type FormState = {
-    message: string | null;
+    data: GeneratePredictiveInsightsOutput | null;
     error: string | null;
 }
 
@@ -45,11 +45,11 @@ export async function getInsights(prevState: FormState, formData: FormData): Pro
   try {
     const result = await generatePredictiveInsights(dataForAnalysis)
     if (result.predictiveInsights) {
-        return { message: result.predictiveInsights, error: null }
+        return { data: result, error: null }
     }
-    return { message: null, error: 'Could not generate insights from the data.' }
+    return { data: null, error: 'Could not generate insights from the data.' }
   } catch (e) {
     console.error(e)
-    return { message: null, error: 'An unexpected error occurred while generating insights.' }
+    return { data: null, error: 'An unexpected error occurred while generating insights.' }
   }
 }

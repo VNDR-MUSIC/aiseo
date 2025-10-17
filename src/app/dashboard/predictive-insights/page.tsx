@@ -4,7 +4,7 @@ import { useFormState, useFormStatus } from 'react-dom'
 import { getInsights } from './actions'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { Loader2, Wand2 } from 'lucide-react'
+import { Loader2, Wand2, Lightbulb } from 'lucide-react'
 import { useEffect } from 'react'
 import { useToast } from '@/hooks/use-toast'
 
@@ -19,7 +19,7 @@ function SubmitButton() {
 }
 
 export default function PredictiveInsightsPage() {
-  const initialState = { message: null, error: null }
+  const initialState = { data: null, error: null }
   const [state, formAction] = useFormState(getInsights, initialState)
   const { toast } = useToast()
 
@@ -34,7 +34,7 @@ export default function PredictiveInsightsPage() {
   }, [state.error, toast])
 
   return (
-    <div className="grid gap-6">
+    <div className="grid gap-8">
       <div className="space-y-2">
         <h1 className="font-headline text-3xl font-bold tracking-tight">Predictive Insights</h1>
         <p className="text-muted-foreground">
@@ -55,17 +55,39 @@ export default function PredictiveInsightsPage() {
         </CardContent>
       </Card>
       
-      {state.message && (
-        <Card className="bg-gradient-to-br from-card via-accent/20 to-secondary">
-          <CardHeader>
-            <CardTitle className="font-headline text-accent">Generated Insights</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="prose prose-invert max-w-none">
-              <p>{state.message}</p>
+      {state.data?.predictiveInsights && (
+        <div className="grid gap-6">
+            <div className="space-y-2 text-center">
+                 <h2 className="font-headline text-2xl font-bold tracking-tight text-accent">AI-Generated Insights</h2>
+                <p className="text-muted-foreground">
+                    Here's what the AI discovered in your data.
+                </p>
             </div>
-          </CardContent>
-        </Card>
+            <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
+                {state.data.predictiveInsights.map((insight, index) => (
+                    <Card key={index} className="flex flex-col bg-card/50">
+                        <CardHeader className="flex flex-row items-start gap-4">
+                            <div className="bg-accent/20 text-accent p-3 rounded-full">
+                                <Lightbulb className="w-6 h-6" />
+                            </div>
+                            <div>
+                                <CardTitle className="font-headline text-lg">{insight.title}</CardTitle>
+                            </div>
+                        </CardHeader>
+                        <CardContent className="flex-grow flex flex-col gap-4">
+                           <div className="flex-grow">
+                             <h4 className="font-semibold text-muted-foreground text-sm mb-1">Explanation</h4>
+                             <p className="text-sm">{insight.explanation}</p>
+                           </div>
+                           <div className="rounded-md bg-secondary/80 p-3 border-l-4 border-accent">
+                                <h4 className="font-semibold text-accent text-sm mb-1">Actionable Advice</h4>
+                                <p className="text-sm">{insight.actionableAdvice}</p>
+                           </div>
+                        </CardContent>
+                    </Card>
+                ))}
+            </div>
+        </div>
       )}
     </div>
   )
