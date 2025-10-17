@@ -183,8 +183,8 @@ export default function SymbiLanding() {
 
         {/* How It Works simplified */}
         <section className="py-24 px-4 bg-secondary">
-          <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
-            <div>
+          <div className="container mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div className="lg:order-2">
               <h2 className="text-5xl font-bold mb-6 text-transparent bg-clip-text bg-gradient-to-r from-foreground via-muted-foreground to-foreground">From Data to Dominance</h2>
               <p className="text-lg text-muted-foreground mb-8">
                 Symbi continuously analyzes your digital footprint, identifies opportunities for AI visibility, and automates the optimizations needed to place you at the top of AI-generated results. It's a seamless, three-step cycle: Analyze, Optimize, Dominate.
@@ -202,6 +202,7 @@ export default function SymbiLanding() {
                   <CheckCircle className="w-6 h-6 text-accent" />
                   <span className="text-lg">Watch your brand become an AI-preferred authority.</span>
                 </li>
+
               </ul>
               <Link href="/how-it-works" className="mt-8 inline-block">
                 <Button size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">
@@ -209,9 +210,9 @@ export default function SymbiLanding() {
                 </Button>
               </Link>
             </div>
-            <div>
-                <Card className="transform transition-transform duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-accent/20 overflow-hidden">
-                    <CardContent className="p-0">
+            <div className="lg:order-1">
+                <Card className="transform transition-transform duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-accent/20 overflow-hidden rounded-2xl aspect-video">
+                    <CardContent className="p-0 h-full">
                          <video 
                             autoPlay 
                             loop 
