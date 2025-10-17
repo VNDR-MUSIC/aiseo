@@ -4,9 +4,11 @@ import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Bot, Target, TrendingUp, CheckCircle, TrafficCone, BarChart, EyeOff, ThumbsDown, UserRoundX, LineChart } from "lucide-react";
+import { ArrowRight, Bot, Target, TrendingUp, CheckCircle, TrafficCone, BarChart as BarChartIcon, EyeOff, ThumbsDown, UserRoundX, LineChart as LineChartIcon } from "lucide-react";
 import { PublicPageLayout } from "@/components/public-page-layout";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Bar, BarChart, CartesianGrid, Line, LineChart, XAxis, YAxis, Tooltip, Area, AreaChart, ResponsiveContainer, Legend } from "recharts";
+import { ChartContainer, ChartTooltip, ChartTooltipContent, ChartConfig } from "@/components/ui/chart";
 
 const features = [
   { title: "Real-Time AI Dashboard", desc: "Track SEO, GEO, and AGO mentions live with our intuitive dashboard.", icon: TrendingUp },
@@ -14,35 +16,109 @@ const features = [
   { title: "Automated Content Optimization", desc: "Your digital content automatically evolves to meet AI criteria.", icon: Target },
 ];
 
+const trafficData = [
+  { year: "2022", clicks: 4500, impressions: 5000 },
+  { year: "2023", clicks: 4200, impressions: 5200 },
+  { year: "Q1 '24", clicks: 3500, impressions: 5300 },
+  { year: "Q2 '24", clicks: 2800, impressions: 5500 },
+  { year: "Q3 '24", clicks: 1900, impressions: 5600 },
+  { year: "Q4 '24", clicks: 1200, impressions: 5800 },
+];
+const trafficChartConfig = {
+  clicks: { label: "Website Clicks", color: "hsl(var(--destructive))" },
+  impressions: { label: "Search Impressions", color: "hsl(var(--chart-1))" },
+} satisfies ChartConfig;
+
+const analyticsData = [
+  { metric: "Data", traditional: 70, hidden: 30 },
+];
+const analyticsChartConfig = {
+  traditional: { label: "Traditional Analytics", color: "hsl(var(--chart-1))" },
+  hidden: { label: "Hidden AI Traffic", color: "hsl(var(--chart-2))" },
+} satisfies ChartConfig;
+
+const visibilityData = [
+    { year: 2022, "ai-optimized": 10, "not-optimized": 90 },
+    { year: 2024, "ai-optimized": 40, "not-optimized": 60 },
+    { year: 2026, "ai-optimized": 85, "not-optimized": 15 },
+]
+const visibilityChartConfig = {
+    "ai-optimized": { label: "AI Optimized", color: "hsl(var(--chart-1))" },
+    "not-optimized": { label: "Not Optimized", color: "hsl(var(--destructive))" },
+} satisfies ChartConfig;
+
+
 const painPoints = [
     {
         title: "Vanishing Organic Traffic",
-        description: "AI-powered search results answer user questions directly on the results page. This means fewer clicks to your website, even if you rank #1. Your hard-earned traffic is disappearing.",
-        icon: BarChart,
+        description: "AI search answers questions directly, so users don't click to your site. Your traffic disappears, even if you're rank #1.",
+        icon: BarChartIcon,
+        chart: (
+             <ChartContainer config={trafficChartConfig} className="h-48 w-full">
+                <AreaChart accessibilityLayer data={trafficData} margin={{ left: -20, top: 10, right: 10, bottom: -10 }}>
+                    <defs>
+                        <linearGradient id="fillClicks" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="5%" stopColor="var(--color-clicks)" stopOpacity={0.8}/>
+                            <stop offset="95%" stopColor="var(--color-clicks)" stopOpacity={0.1}/>
+                        </linearGradient>
+                         <linearGradient id="fillImpressions" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="5%" stopColor="var(--color-impressions)" stopOpacity={0.3}/>
+                            <stop offset="95%" stopColor="var(--color-impressions)" stopOpacity={0.0}/>
+                        </linearGradient>
+                    </defs>
+                    <XAxis dataKey="year" tickLine={false} axisLine={false} tickMargin={8} fontSize={12} />
+                    <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="line" />} />
+                    <Area type="monotone" dataKey="impressions" stroke="var(--color-impressions)" strokeWidth={2} fillOpacity={1} fill="url(#fillImpressions)" />
+                    <Area type="monotone" dataKey="clicks" stroke="var(--color-clicks)" strokeWidth={2} fillOpacity={1} fill="url(#fillClicks)" />
+                </AreaChart>
+            </ChartContainer>
+        )
     },
     {
         title: "Losing Brand Control",
-        description: "AI now summarizes, rephrases, and presents your content without your brand's unique voice or context. You're losing control over how your story is told to potential customers.",
+        description: "AI summarizes and rephrases your content without your unique brand voice or context, losing what makes you special.",
         icon: TrafficCone,
     },
     {
         title: "The New Invisibility",
-        description: "If your business isn't optimized for AI queries and structured answers, you simply won't be chosen as a source. In the age of AI, not being seen means you effectively don't exist.",
+        description: "If you're not optimized for AI, you won't be chosen as a source. In the age of AI, not being seen means you don't exist.",
         icon: EyeOff,
+        chart: (
+            <ChartContainer config={visibilityChartConfig} className="h-48 w-full">
+                <BarChart accessibilityLayer data={visibilityData} layout="vertical" stackOffset="expand" margin={{ left: -20, top: 10, right: 10, bottom: -10 }}>
+                     <XAxis type="number" hide={true} />
+                     <YAxis dataKey="year" type="category" tickLine={false} axisLine={false} tickMargin={8} fontSize={12} />
+                     <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="line" />} />
+                     <Bar dataKey="not-optimized" fill="var(--color-not-optimized)" stackId="a" />
+                     <Bar dataKey="ai-optimized" fill="var(--color-ai-optimized)" stackId="a" />
+                </BarChart>
+            </ChartContainer>
+        )
     },
     {
         title: "Eroding Customer Trust",
-        description: "When an AI misrepresents your products or services, it's not just a technical error—it's a breach of trust with your potential customers, damaging your reputation at the first point of contact.",
+        description: "When an AI misrepresents your products, it's a breach of trust with potential customers, damaging your reputation instantly.",
         icon: ThumbsDown,
     },
     {
         title: "Outdated Analytics",
-        description: "Traditional metrics from tools like Google Analytics are becoming obsolete. They can't tell you how you're performing in AI conversations, leaving you blind to your true digital reach.",
-        icon: LineChart,
+        description: "Traditional tools like Google Analytics are blind to AI interactions, leaving you in the dark about your true digital reach.",
+        icon: LineChartIcon,
+        chart: (
+            <ChartContainer config={analyticsChartConfig} className="h-48 w-full">
+                <BarChart accessibilityLayer data={analyticsData} layout="vertical" stackOffset="expand" margin={{ left: 0, top: 10, right: 10, bottom: -10 }}>
+                    <XAxis type="number" hide={true} />
+                    <YAxis dataKey="metric" type="category" hide={true} />
+                    <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel indicator="line" />} />
+                    <Bar dataKey="traditional" fill="var(--color-traditional)" stackId="a" />
+                    <Bar dataKey="hidden" fill="var(--color-hidden)" stackId="a" />
+                </BarChart>
+            </ChartContainer>
+        )
     },
     {
         title: "The Inhuman Touch",
-        description: "AI can strip the personality, emotion, and unique perspective from your brand's message, turning your carefully crafted content into a generic, soulless summary that fails to connect with an audience.",
+        description: "AI can strip the personality from your brand's message, turning carefully crafted content into a generic, soulless summary.",
         icon: UserRoundX,
     },
 ]
@@ -142,12 +218,21 @@ export default function SymbiLanding() {
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
                 {painPoints.map((point, i) => (
-                    <Card key={i} className="bg-card/50 border-border text-left p-6 flex flex-col items-start transform transition-transform hover:-translate-y-2">
-                        <div className="mb-4 bg-accent/20 text-accent p-3 rounded-full w-fit">
-                            <point.icon className="w-8 h-8" />
-                        </div>
-                        <h3 className="text-2xl font-semibold mb-2">{point.title}</h3>
-                        <p className="text-muted-foreground">{point.description}</p>
+                    <Card key={i} className="bg-card/50 border-border text-left flex flex-col items-start transform transition-transform hover:-translate-y-2">
+                         <CardHeader className="w-full">
+                            <div className="flex items-center gap-4 mb-2">
+                                <div className="bg-accent/20 text-accent p-3 rounded-full">
+                                    <point.icon className="w-8 h-8" />
+                                </div>
+                                <CardTitle className="font-headline text-2xl">{point.title}</CardTitle>
+                            </div>
+                            <CardDescription className="text-base">{point.description}</CardDescription>
+                        </CardHeader>
+                        {point.chart && (
+                            <CardContent className="w-full h-full flex-1">
+                                {point.chart}
+                            </CardContent>
+                        )}
                     </Card>
                 ))}
             </div>
@@ -210,8 +295,8 @@ export default function SymbiLanding() {
                 </Button>
               </Link>
             </div>
-            <div className="lg:order-1">
-                <Card className="transform transition-transform duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-accent/20 overflow-hidden rounded-2xl aspect-video">
+            <div className="lg:order-1 lg:h-[450px]">
+                <Card className="transform transition-transform duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-accent/20 overflow-hidden rounded-2xl h-full">
                     <CardContent className="p-0 h-full">
                          <video 
                             autoPlay 
@@ -276,3 +361,5 @@ export default function SymbiLanding() {
     </PublicPageLayout>
   );
 };
+
+    
