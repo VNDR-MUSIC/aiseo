@@ -1,156 +1,182 @@
-/**
- * @fileoverview Firestore Security Rules for Symbi AI Ranking application.
- *
- * Core Philosophy:
- * This ruleset enforces a strict user-ownership model for user-specific data (dashboards, predictive insights, reports).
- * Roles are used for global collections such as content and legal documents.
- * Data validation is relaxed for rapid prototyping, focusing on authorization.
- *
- * Data Structure:
- * - /users/{userId}: User profiles, owned by the user.
- * - /roles/{roleId}: Role definitions (admin, moderator, etc.).
- * - /users/{userId}/dashboards/{dashboardId}: Dashboards owned by the user.
- * - /users/{userId}/dashboards/{dashboardId}/predictiveInsights/{predictiveInsightId}: Predictive insights, owned by the user via the dashboard.
- * - /users/{userId}/dashboards/{dashboardId}/reports/{reportId}: Reports, owned by the user via the dashboard.
- * - /content/{contentId}: AI-generated content, access controlled via roles.
- * - /legal_documents/{legalDocumentId}: Legal documents, publicly accessible.
- *
- * Key Security Decisions:
- * - Users can only access their own user document.
- * - Users can only access dashboards, insights, and reports under their user ID.
- * - Content and legal documents are publicly readable.
- * - Role-based access control can be implemented for content.
- *
- * Denormalization for Authorization:
- *  - Future: Consider denormalizing role assignments onto user documents to avoid `get()` calls when checking for admin privileges.
- *  - Future: For `/content/{contentId}`, a `members` map could be added to control who can edit content.
- *
- * Structural Segregation:
- *  - User-owned data is segregated under `/users/{userId}/...` to simplify ownership checks.
- */
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
     /**
-     * @description Secures user profiles, ensuring users can only access their own profile.
+     * @description Enforces user-ownership for user profiles.
      * @path /users/{userId}
-     * @allow (get, update, delete) User 'test_user' with uid 'test_user' can read, update and delete its profile.
-     * @deny (get, update, delete) User 'other_user' with uid 'other_user' cannot access User 'test_user' profile.
-     * @allow (create) User 'test_user' with uid 'test_user' can create its profile.
-     * @deny (create) User 'other_user' with uid 'other_user' cannot create User 'test_user' profile.
-     * @principle Enforces document ownership.
+     * @allow (create) Authenticated user creates their own profile with matching userId.
+     * @allow (get, update, delete) Authenticated user accessing their own profile.
+     * @deny (create) Authenticated user attempts to create a profile with a mismatched userId.
+     * @deny (list) Listing all users is prohibited.
+     * @principle Enforces document ownership for writes and restricts access to a user's own data tree.
      */
     match /users/{userId} {
-      allow get: if isOwner(userId);
+      // Verify identity
+      function isSignedIn() {
+        return request.auth != null;
+      }
+
+      // Check if the requested user ID matches the authenticated user's ID
+      function isOwner(userId) {
+        return request.auth.uid == userId;
+      }
+
+      // Is the owner of an existing document
+      function isExistingOwner(userId) {
+        return isSignedIn() && isOwner(userId) && resource.data != null;
+      }
+
+      // Allows owner to create their own profile IF the uid in the path matches the uid in the document.
+      allow create: if isSignedIn() && isOwner(userId) && request.resource.data.id == userId;
+
+      allow get: if isSignedIn() && isOwner(userId);
       allow list: if false;
-      allow create: if isSignedIn() && request.auth.uid == userId;
-      allow update: if isOwner(userId) && resource != null;
-      allow delete: if isOwner(userId) && resource != null;
+
+      // Allows the user to update their own document if they are the owner and the document exists.
+      // Enforces immutability of the userId field.
+      allow update: if isExistingOwner(userId) && request.resource.data.id == resource.data.id;
+
+      // Allows the owner to delete their own document if it exists.
+      allow delete: if isExistingOwner(userId);
     }
 
     /**
-     * @description Secures role definitions.
+     * @description Controls access to role definitions.  Currently open for prototyping.
      * @path /roles/{roleId}
-     * @allow get: if true;
-     * @allow list: if true;
-     * @deny create: if false;
-     * @deny update: if false;
-     * @deny delete: if false;
-     * @principle Allows public read access to role definitions, but restricts write access.
+     * @allow (get, list) Any authenticated user can read role definitions.
+     * @allow (create, update, delete) No writes allowed during prototyping.
+     * @deny Unauthenticated users cannot access role definitions.
+     * @principle Limits modification of roles to authorized admins.
      */
     match /roles/{roleId} {
-      allow get, list: if true;
+      function isSignedIn() {
+        return request.auth != null;
+      }
+      allow get, list: if isSignedIn();
       allow create, update, delete: if false;
     }
 
     /**
-     * @description Secures dashboards associated with a specific user.
+     * @description Enforces user-ownership for dashboards.
      * @path /users/{userId}/dashboards/{dashboardId}
-     * @allow (get, update, delete) User 'test_user' with uid 'test_user' can read, update, and delete its own dashboards.
-     * @deny (get, update, delete) User 'other_user' with uid 'other_user' cannot access User 'test_user' dashboards.
-     * @allow (create) User 'test_user' with uid 'test_user' can create dashboards under its user id.
-     * @deny (create) User 'other_user' with uid 'other_user' cannot create dashboards under User 'test_user' user id.
-     * @principle Enforces document ownership for dashboards.
+     * @allow (create) Authenticated user creates a dashboard under their own user ID.
+     * @allow (get, list, update, delete) Authenticated user accessing their own dashboard.
+     * @deny Authenticated user attempts to access another user's dashboard.
+     * @principle Enforces document ownership for writes and restricts access to a user's own data tree.
      */
     match /users/{userId}/dashboards/{dashboardId} {
-      allow get, list: if isOwner(userId);
-      allow create: if isOwner(userId);
-      allow update: if isOwner(userId) && resource != null;
-      allow delete: if isOwner(userId) && resource != null;
+      // Verify identity
+      function isSignedIn() {
+        return request.auth != null;
+      }
+
+      // Check if the requested user ID matches the authenticated user's ID
+      function isOwner(userId) {
+        return request.auth.uid == userId;
+      }
+
+       // Is the owner of an existing document
+      function isExistingOwner(userId) {
+        return isSignedIn() && isOwner(userId) && resource.data != null;
+      }
+
+      allow create: if isSignedIn() && isOwner(userId);
+      allow get: if isSignedIn() && isOwner(userId);
+      allow list: if isSignedIn() && isOwner(userId);
+      allow update: if isExistingOwner(userId);
+      allow delete: if isExistingOwner(userId);
     }
 
     /**
-     * @description Secures predictive insights for a specific dashboard, inheriting ownership from the dashboard.
+     * @description Enforces user-ownership for predictive insights.
      * @path /users/{userId}/dashboards/{dashboardId}/predictiveInsights/{predictiveInsightId}
-     * @allow (get, update, delete) User 'test_user' with uid 'test_user' can read, update and delete predictive insights from it's dashboards.
-     * @deny (get, update, delete) User 'other_user' with uid 'other_user' cannot access User 'test_user' predictive insights.
-     * @allow (create) User 'test_user' with uid 'test_user' can create predictive insights under its dashboard.
-     * @deny (create) User 'other_user' with uid 'other_user' cannot create predictive insights under User 'test_user' dashboard.
-     * @principle Enforces document ownership for predictive insights, inheriting it from the parent dashboard.
+     * @allow (create) Authenticated user creates a predictive insight under their own dashboard.
+     * @allow (get, list, update, delete) Authenticated user accessing their own predictive insight.
+     * @deny Authenticated user attempts to access another user's predictive insight.
+     * @principle Enforces document ownership for writes and restricts access to a user's own data tree.
      */
     match /users/{userId}/dashboards/{dashboardId}/predictiveInsights/{predictiveInsightId} {
-      allow get, list: if isOwner(userId);
-      allow create: if isOwner(userId);
-      allow update: if isOwner(userId) && resource != null;
-      allow delete: if isOwner(userId) && resource != null;
+      // Verify identity
+      function isSignedIn() {
+        return request.auth != null;
+      }
+
+      // Check if the requested user ID matches the authenticated user's ID
+      function isOwner(userId) {
+        return request.auth.uid == userId;
+      }
+
+       // Is the owner of an existing document
+      function isExistingOwner(userId) {
+        return isSignedIn() && isOwner(userId) && resource.data != null;
+      }
+
+      allow create: if isSignedIn() && isOwner(userId);
+      allow get: if isSignedIn() && isOwner(userId);
+      allow list: if isSignedIn() && isOwner(userId);
+      allow update: if isExistingOwner(userId);
+      allow delete: if isExistingOwner(userId);
     }
 
     /**
-     * @description Secures reports for a specific dashboard, inheriting ownership from the dashboard.
+     * @description Enforces user-ownership for reports.
      * @path /users/{userId}/dashboards/{dashboardId}/reports/{reportId}
-     * @allow (get, update, delete) User 'test_user' with uid 'test_user' can read, update and delete reports under its dashboards.
-     * @deny (get, update, delete) User 'other_user' with uid 'other_user' cannot access User 'test_user' reports.
-     * @allow (create) User 'test_user' with uid 'test_user' can create reports under its dashboard.
-     * @deny (create) User 'other_user' with uid 'other_user' cannot create reports under User 'test_user' dashboard.
-     * @principle Enforces document ownership for reports, inheriting it from the parent dashboard.
+     * @allow (create) Authenticated user creates a report under their own dashboard.
+     * @allow (get, list, update, delete) Authenticated user accessing their own report.
+     * @deny Authenticated user attempts to access another user's report.
+     * @principle Enforces document ownership for writes and restricts access to a user's own data tree.
      */
     match /users/{userId}/dashboards/{dashboardId}/reports/{reportId} {
-      allow get, list: if isOwner(userId);
-      allow create: if isOwner(userId);
-      allow update: if isOwner(userId) && resource != null;
-      allow delete: if isOwner(userId) && resource != null;
+      // Verify identity
+      function isSignedIn() {
+        return request.auth != null;
+      }
+
+      // Check if the requested user ID matches the authenticated user's ID
+      function isOwner(userId) {
+        return request.auth.uid == userId;
+      }
+
+       // Is the owner of an existing document
+      function isExistingOwner(userId) {
+        return isSignedIn() && isOwner(userId) && resource.data != null;
+      }
+
+      allow create: if isSignedIn() && isOwner(userId);
+      allow get: if isSignedIn() && isOwner(userId);
+      allow list: if isSignedIn() && isOwner(userId);
+      allow update: if isExistingOwner(userId);
+      allow delete: if isExistingOwner(userId);
     }
 
     /**
-     * @description Secures AI-generated content (blog posts, knowledge base articles).
+     * @description Controls access to AI-generated content (blog posts, knowledge base articles).
      * @path /content/{contentId}
-     * @allow get: if true;
-     * @allow list: if true;
-     * @deny create: if false; // TODO: Add role-based or membership-based access control
-     * @deny update: if false; // TODO: Add role-based or membership-based access control
-     * @deny delete: if false; // TODO: Add role-based or membership-based access control
-     * @principle Allows public read access to content, but restricts write access (currently disabled).
+     * @allow (get, list) Any authenticated user can read content.
+     * @allow (create, update, delete) No writes allowed during prototyping.
+     * @deny Unauthenticated users cannot access content.
+     * @principle Read access is public, write access is restricted.
      */
     match /content/{contentId} {
-      allow get, list: if true;
-      allow create: if false;
-      allow update: if false;
-      allow delete: if false;
-       // TODO: Add role-based or membership-based access control
+       // Verify identity
+      function isSignedIn() {
+        return request.auth != null;
+      }
+      allow get, list: if isSignedIn();
+      allow create, update, delete: if false; // TODO: Implement role-based access or membership map
     }
 
     /**
-     * @description Secures legal documents (Terms, Privacy Policy, etc.).
+     * @description Allows public read access to legal documents.
      * @path /legal_documents/{legalDocumentId}
-     * @allow get: if true;
-     * @allow list: if true;
-     * @deny create: if false;
-     * @deny update: if false;
-     * @deny delete: if false;
-     * @principle Allows public read access to legal documents, but restricts write access.
+     * @allow (get, list) Any user (authenticated or not) can read legal documents.
+     * @allow (create, update, delete) No writes allowed during prototyping.
+     * @principle Allows public read access for legal documents.
      */
     match /legal_documents/{legalDocumentId} {
       allow get, list: if true;
       allow create, update, delete: if false;
-    }
-
-    function isSignedIn() {
-      return request.auth != null;
-    }
-
-    function isOwner(userId) {
-      return request.auth.uid == userId && isSignedIn();
     }
   }
 }
