@@ -56,7 +56,7 @@ export default function PredictiveInsightsPage() {
       </Card>
       
       {state.message && (
-        <Card className="bg-gradient-to-br from-card to-secondary">
+        <Card className="bg-gradient-to-br from-card via-accent/20 to-secondary">
           <CardHeader>
             <CardTitle className="font-headline text-accent">Generated Insights</CardTitle>
           </CardHeader>

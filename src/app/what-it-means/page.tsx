@@ -45,7 +45,7 @@ export default function WhatItMeansPage() {
           </Card>
         ))}
       </div>
-      <Card className="mt-8 bg-gradient-to-br from-card to-secondary">
+      <Card className="mt-8 bg-gradient-to-br from-card via-accent/10 to-secondary">
           <CardHeader className="text-center">
             <CardTitle className="font-headline text-2xl">How Symbi AI Helps</CardTitle>
           </CardHeader>
