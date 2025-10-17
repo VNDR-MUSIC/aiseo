@@ -66,7 +66,7 @@ export default function SymbiLanding() {
               transition={{ duration: 1 }}
               className="text-6xl md:text-7xl font-extrabold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-foreground via-accent to-foreground animate-pulse"
             >
-              Your Brand Isn’t Just Invisible. It’s Ignored by AI.
+              Your Brand Isn’t Just Invisible.<br />It’s Ignored by AI.
             </motion.h1>
             <motion.p 
               initial={{ opacity: 0 }} 
