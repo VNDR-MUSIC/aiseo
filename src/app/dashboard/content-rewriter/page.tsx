@@ -12,6 +12,7 @@ import { Loader2, BookCopy, Wand2 } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 import { useToast } from '@/hooks/use-toast'
 import Image from 'next/image'
+import { markdown } from 'markdown';
 
 function SubmitButton() {
   const { pending } = useFormStatus()
@@ -107,7 +108,7 @@ export default function ContentRewriterPage() {
                   </div>
                   <div>
                      <Label className="text-sm text-muted-foreground">Rewritten Content (Markdown)</Label>
-                    <div className="prose prose-invert max-w-none mt-2 h-96 overflow-auto rounded-md border bg-secondary/50 p-4" dangerouslySetInnerHTML={{ __html: state.data.rewrittenContent.replace(/\n/g, '<br />') }} />
+                    <div className="prose prose-invert max-w-none mt-2 h-96 overflow-auto rounded-md border bg-secondary/50 p-4" dangerouslySetInnerHTML={{ __html: markdown.toHTML(state.data.rewrittenContent) }} />
                   </div>
                 </>
               ) : (

@@ -5,6 +5,8 @@ import { z } from 'zod'
 import { getFirestore, collection, addDoc, serverTimestamp } from 'firebase/firestore'
 import { initializeFirebase, errorEmitter, FirestorePermissionError } from '@/firebase'
 import { getAuth } from 'firebase/auth'
+import { markdown } from 'markdown';
+
 
 const schema = z.object({
   topic: z.string().min(3, 'Topic must be at least 3 characters long'),

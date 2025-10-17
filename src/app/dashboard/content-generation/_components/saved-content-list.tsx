@@ -6,6 +6,7 @@ import { useCollection, useFirestore, useUser, useMemoFirebase } from '@/firebas
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Loader2, Inbox } from 'lucide-react';
+import { markdown } from 'markdown';
 
 type Content = {
     id: string;
@@ -88,7 +89,7 @@ export function SavedContentList() {
                                 </div>
                             </AccordionTrigger>
                             <AccordionContent>
-                                <div className="prose prose-invert max-w-none font-body rounded-md border bg-secondary/50 p-4" dangerouslySetInnerHTML={{ __html: item.body.replace(/\n/g, '<br />') }} />
+                                <div className="prose prose-invert max-w-none font-body rounded-md border bg-secondary/50 p-4" dangerouslySetInnerHTML={{ __html: markdown.toHTML(item.body) }} />
                             </AccordionContent>
                         </AccordionItem>
                     ))}
