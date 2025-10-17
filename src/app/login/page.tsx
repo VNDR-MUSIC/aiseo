@@ -65,10 +65,7 @@ export default function LoginPage() {
     }
     setLoading(true);
 
-    // Use non-blocking sign-in. Errors are caught and toasted in the function itself.
-    // Success is handled by the onAuthStateChanged listener in the useEffect hook.
     initiateEmailSignIn(auth, email, password, () => {
-        // This callback is executed on error.
         setLoading(false);
     });
   };
