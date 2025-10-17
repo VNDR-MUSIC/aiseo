@@ -11,13 +11,14 @@ import { Textarea } from '@/components/ui/textarea'
 import { Loader2, Sparkles } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 import { useToast } from '@/hooks/use-toast'
+import { SavedContentList } from './_components/saved-content-list'
 
 function SubmitButton() {
   const { pending } = useFormStatus()
   return (
     <Button type="submit" size="lg" disabled={pending} className="bg-accent hover:bg-accent/90 text-accent-foreground">
       {pending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Sparkles className="mr-2 h-4 w-4" />}
-      Generate Content
+      Generate & Save Content
     </Button>
   )
 }
@@ -37,16 +38,20 @@ export default function ContentGenerationPage() {
       })
     }
     if(state.data){
+        toast({
+          title: "Content Generated!",
+          description: "Your new blog post has been saved.",
+        })
         formRef.current?.reset();
     }
   }, [state, toast])
 
   return (
-    <div className="grid gap-6">
+    <div className="grid gap-8">
       <div className="space-y-2">
         <h1 className="font-headline text-3xl font-bold tracking-tight">AI Content Generation</h1>
         <p className="text-muted-foreground">
-          Create high-quality, SEO-optimized blog posts and articles in minutes.
+          Create and save high-quality, SEO-optimized blog posts and articles in minutes.
         </p>
       </div>
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
@@ -107,40 +112,7 @@ export default function ContentGenerationPage() {
           </form>
         </div>
         <div className="lg:col-span-2">
-            <div className="sticky top-6 grid gap-6">
-            {state.data ? (
-                <>
-                <Card>
-                    <CardHeader>
-                        <CardTitle className="font-headline text-accent">{state.data.title}</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                        <div className="prose prose-invert max-w-none font-body" dangerouslySetInnerHTML={{ __html: state.data.content.replace(/\n/g, '<br />') }} />
-                    </CardContent>
-                </Card>
-                <Card>
-                    <CardHeader>
-                        <CardTitle className="font-headline">SEO Recommendations</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                        <div className="prose prose-invert max-w-none font-body" dangerouslySetInnerHTML={{ __html: state.data.seoRecommendations.replace(/\n/g, '<br />') }} />
-                    </CardContent>
-                </Card>
-                </>
-            ) : (
-                <Card className="flex h-[50vh] flex-col items-center justify-center text-center">
-                    <CardHeader>
-                        <CardTitle className="font-headline">Your Content Awaits</CardTitle>
-                        <CardDescription>
-                        Fill out the brief and let our AI work its magic.
-                        </CardDescription>
-                    </CardHeader>
-                    <CardContent>
-                        <Sparkles className="size-16 text-muted-foreground/50" />
-                    </CardContent>
-                </Card>
-            )}
-            </div>
+            <SavedContentList />
         </div>
       </div>
     </div>

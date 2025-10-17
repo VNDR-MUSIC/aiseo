@@ -163,6 +163,10 @@
           "type": "string",
           "description": "Unique identifier for the content entity."
         },
+        "userId": {
+          "type": "string",
+          "description": "The ID of the user who created the content."
+        },
         "title": {
           "type": "string",
           "description": "Title of the content."
@@ -179,8 +183,10 @@
       },
       "required": [
         "id",
+        "userId",
         "title",
-        "body"
+        "body",
+        "createdAt"
       ]
     },
     "LegalDocument": {

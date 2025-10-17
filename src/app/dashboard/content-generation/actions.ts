@@ -2,6 +2,9 @@
 
 import { generateBlogPost, type GenerateBlogPostOutput, type GenerateBlogPostInput } from '@/ai/flows/generate-blog-posts'
 import { z } from 'zod'
+import { getFirestore, collection, addDoc, serverTimestamp } from 'firebase/firestore'
+import { initializeFirebase } from '@/firebase'
+import { getAuth } from 'firebase/auth'
 
 const schema = z.object({
   topic: z.string().min(3, 'Topic must be at least 3 characters long'),
@@ -41,10 +44,29 @@ export async function createBlogPost(prevState: FormState, formData: FormData): 
   }
 
   try {
+    const { auth } = initializeFirebase();
+    const currentUser = auth.currentUser;
+
+    if (!currentUser) {
+        return { data: null, error: 'You must be logged in to create content.', errors: null }
+    }
+
     const result = await generateBlogPost(validatedFields.data as GenerateBlogPostInput)
+    
+    // Save to Firestore
+    const { firestore } = initializeFirebase();
+    const contentCollection = collection(firestore, 'content');
+    await addDoc(contentCollection, {
+        title: result.title,
+        body: result.content,
+        userId: currentUser.uid,
+        createdAt: serverTimestamp(),
+    });
+    
     return { data: result, error: null, errors: null }
   } catch (e) {
     console.error(e)
-    return { data: null, error: 'An unexpected error occurred while generating the blog post.', errors: null }
+    const errorMessage = e instanceof Error ? e.message : 'An unexpected error occurred.';
+    return { data: null, error: `An unexpected error occurred while generating the blog post: ${errorMessage}`, errors: null }
   }
 }
