@@ -4,6 +4,11 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { PublicPageLayout } from "@/components/public-page-layout"
 import { ScanText, ArrowRight, Bot, Target, CheckCircle, Database, Milestone } from "lucide-react"
+import Image from "next/image"
+import { PlaceHolderImages } from "@/lib/placeholder-images"
+
+
+const heroImage = PlaceHolderImages.find(p => p.id === 'how-it-works-hero');
 
 const processSteps = [
     {
@@ -34,18 +39,11 @@ export default function HowItWorksPage() {
             <div className="bg-background text-foreground">
                 {/* Hero Section */}
                 <section className="relative py-20 md:py-32 text-center">
-                    <div className="absolute inset-0 overflow-hidden">
-                        <video 
-                            autoPlay 
-                            loop 
-                            muted 
-                            playsInline
-                            className="w-full h-full object-cover"
-                            src="https://adilo.bigcommand.com/a72bb922-ffa8-44d9-9d44-6ca122d078fc.m3u8"
-                        />
-                        <div className="absolute inset-0 bg-black/70"></div>
+                    <div className="absolute inset-0">
+                        {heroImage && <Image src={heroImage.imageUrl} alt="How it works hero" fill style={{objectFit: 'cover'}} className="opacity-10" data-ai-hint={heroImage.imageHint} />}
+                        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent"></div>
                     </div>
-                    <div className="container mx-auto relative z-10">
+                    <div className="container mx-auto relative z-10 px-4">
                         <h1 className="font-headline text-4xl md:text-6xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-foreground via-accent to-foreground">The Engine of AI Dominance</h1>
                         <p className="mt-4 text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
                             Symbi is more than a tool—it's an automated intelligence layer for your brand. Discover the four-step process that transforms your digital presence from invisible to indispensable.
@@ -55,7 +53,7 @@ export default function HowItWorksPage() {
 
                 {/* Process Section */}
                 <section className="py-24">
-                    <div className="container mx-auto">
+                    <div className="container mx-auto px-4">
                         <div className="max-w-4xl mx-auto">
                             <ul className="space-y-16">
                                 {processSteps.map((step, index) => (
@@ -78,7 +76,7 @@ export default function HowItWorksPage() {
 
                 {/* Technology Deep Dive */}
                 <section className="py-24 bg-secondary">
-                    <div className="container mx-auto text-center">
+                    <div className="container mx-auto text-center px-4">
                         <h2 className="font-headline text-4xl md:text-5xl font-bold tracking-tight">Under the Hood</h2>
                         <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
                             Our platform is built on three core pillars of cutting-edge technology.
