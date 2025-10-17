@@ -18,7 +18,6 @@ import { useAuth, useUser } from "@/firebase";
 import { initiateEmailSignIn } from "@/firebase/non-blocking-login";
 import { useToast } from "@/hooks/use-toast";
 import { Loader2 } from "lucide-react";
-import { onAuthStateChanged } from "firebase/auth";
 
 
 const GoogleIcon = () => (
@@ -53,9 +52,10 @@ export default function LoginPage() {
 
   useEffect(() => {
     if (!isUserLoading && user) {
+      toast({ title: "Login Successful", description: "Welcome back!" });
       router.push('/dashboard');
     }
-  }, [user, isUserLoading, router]);
+  }, [user, isUserLoading, router, toast]);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -65,31 +65,12 @@ export default function LoginPage() {
     }
     setLoading(true);
 
-    try {
-      // Use non-blocking sign-in and listen for state change
-      initiateEmailSignIn(auth, email, password);
-      
-      // The useEffect hook will handle redirection on successful login.
-      // Here we can add a timeout to handle login errors.
-      const unsubscribe = onAuthStateChanged(auth, (user) => {
-        if (user) {
-          toast({ title: "Login Successful", description: "Welcome back!" });
-          unsubscribe(); // Clean up listener
-        }
-      });
-      
-      // Handle login failure after a timeout
-      setTimeout(() => {
-        if (!auth.currentUser) {
-           toast({ variant: "destructive", title: "Login Failed", description: "Invalid email or password. Please try again." });
-           setLoading(false);
-        }
-      }, 5000); // 5 second timeout
-
-    } catch (error: any) {
-      toast({ variant: "destructive", title: "Login Failed", description: "An unexpected error occurred." });
-      setLoading(false);
-    }
+    // Use non-blocking sign-in. Errors are caught and toasted in the function itself.
+    // Success is handled by the onAuthStateChanged listener in the useEffect hook.
+    initiateEmailSignIn(auth, email, password, () => {
+        // This callback is executed on error.
+        setLoading(false);
+    });
   };
 
 

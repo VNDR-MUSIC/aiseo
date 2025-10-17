@@ -18,7 +18,6 @@ import { useAuth, useUser } from "@/firebase";
 import { initiateEmailSignUp } from "@/firebase/non-blocking-login";
 import { useToast } from "@/hooks/use-toast";
 import { Loader2 } from "lucide-react";
-import { onAuthStateChanged } from "firebase/auth";
 
 export default function RegisterPage() {
   const [fullName, setFullName] = useState('');
@@ -32,9 +31,10 @@ export default function RegisterPage() {
 
   useEffect(() => {
     if (!isUserLoading && user) {
+      toast({ title: "Registration Successful", description: "Welcome! Redirecting you to the dashboard." });
       router.push('/dashboard');
     }
-  }, [user, isUserLoading, router]);
+  }, [user, isUserLoading, router, toast]);
 
   const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -44,31 +44,12 @@ export default function RegisterPage() {
     }
     setLoading(true);
 
-    try {
-      // Use non-blocking sign-up
-      initiateEmailSignUp(auth, email, password);
-
-      // Listen for the user to be created
-      const unsubscribe = onAuthStateChanged(auth, (user) => {
-        if (user) {
-          toast({ title: "Registration Successful", description: "Welcome! You are now logged in." });
-          // The useEffect will handle redirection
-          unsubscribe();
-        }
-      });
-      
-       // Handle registration failure after a timeout
-      setTimeout(() => {
-        if (!auth.currentUser) {
-           toast({ variant: "destructive", title: "Registration Failed", description: "Could not create account. The email might be in use or invalid." });
-           setLoading(false);
-        }
-      }, 5000); // 5 second timeout
-
-    } catch (error: any) {
-      toast({ variant: "destructive", title: "Registration Failed", description: "An unexpected error occurred." });
-      setLoading(false);
-    }
+    // Use non-blocking sign-up. Errors are caught and toasted in the function itself.
+    // Success is handled by the onAuthStateChanged listener in the useEffect hook.
+    initiateEmailSignUp(auth, email, password, () => {
+        // This callback is executed on error.
+        setLoading(false);
+    });
   };
 
   if (isUserLoading || user) {
