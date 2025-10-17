@@ -44,59 +44,61 @@ const whyItMatters = [
 export default function WhatItMeansPage() {
   return (
     <PublicPageLayout>
-        <div className="container mx-auto px-4 py-16">
-            <div className="space-y-4 text-center">
-                <h1 className="font-headline text-4xl font-bold tracking-tight text-accent md:text-5xl">What Does This All Mean?</h1>
-                <p className="text-muted-foreground text-lg max-w-3xl mx-auto">
-                Breaking down the tech jargon into simple, everyday language so you can understand the future of digital presence.
-                </p>
-            </div>
-            <div className="grid grid-cols-1 gap-8 md:grid-cols-3 mt-16">
-                {explanations.map((item) => (
-                <Card key={item.title} className="flex flex-col items-center text-center bg-card/50 border-border transform transition-transform hover:-translate-y-2">
-                    <CardHeader>
-                    <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-accent/20 mb-4">
-                        <item.icon className="size-8 text-accent" />
-                    </div>
-                    <CardTitle className="font-headline text-2xl">{item.title}</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                    <CardDescription className="text-base">{item.description}</CardDescription>
-                    </CardContent>
-                </Card>
-                ))}
-            </div>
-            <div className="mt-24">
+        <div className="py-16">
+            <div className="container mx-auto px-4">
                 <div className="space-y-4 text-center">
-                    <h2 className="font-headline text-4xl font-bold tracking-tight md:text-5xl">Why This Is a Game-Changer</h2>
+                    <h1 className="font-headline text-4xl font-bold tracking-tight text-accent md:text-5xl">What Does This All Mean?</h1>
                     <p className="text-muted-foreground text-lg max-w-3xl mx-auto">
-                        Understanding these terms is one thing. Understanding why they are critical for your business's survival and growth is another.
+                    Breaking down the tech jargon into simple, everyday language so you can understand the future of digital presence.
                     </p>
                 </div>
                 <div className="grid grid-cols-1 gap-8 md:grid-cols-3 mt-16">
-                {whyItMatters.map((item) => (
-                <Card key={item.title} className="flex flex-col items-center text-center bg-card/50 border-border transform transition-transform hover:-translate-y-2">
-                    <CardHeader>
-                    <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-accent/20 mb-4">
-                        <item.icon className="size-8 text-accent" />
+                    {explanations.map((item) => (
+                    <Card key={item.title} className="flex flex-col items-center text-center bg-card/50 border-border transform transition-transform hover:-translate-y-2">
+                        <CardHeader>
+                        <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-accent/20 mb-4">
+                            <item.icon className="size-8 text-accent" />
+                        </div>
+                        <CardTitle className="font-headline text-2xl">{item.title}</CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                        <CardDescription className="text-base">{item.description}</CardDescription>
+                        </CardContent>
+                    </Card>
+                    ))}
+                </div>
+                <div className="mt-24">
+                    <div className="space-y-4 text-center">
+                        <h2 className="font-headline text-4xl font-bold tracking-tight md:text-5xl">Why This Is a Game-Changer</h2>
+                        <p className="text-muted-foreground text-lg max-w-3xl mx-auto">
+                            Understanding these terms is one thing. Understanding why they are critical for your business's survival and growth is another.
+                        </p>
                     </div>
-                    <CardTitle className="font-headline text-2xl">{item.title}</CardTitle>
+                    <div className="grid grid-cols-1 gap-8 md:grid-cols-3 mt-16">
+                    {whyItMatters.map((item) => (
+                    <Card key={item.title} className="flex flex-col items-center text-center bg-card/50 border-border transform transition-transform hover:-translate-y-2">
+                        <CardHeader>
+                        <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-accent/20 mb-4">
+                            <item.icon className="size-8 text-accent" />
+                        </div>
+                        <CardTitle className="font-headline text-2xl">{item.title}</CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                        <CardDescription className="text-base">{item.description}</CardDescription>
+                        </CardContent>
+                    </Card>
+                    ))}
+                </div>
+                </div>
+                <Card className="mt-24 bg-gradient-to-br from-card via-accent/10 to-secondary border-accent/50">
+                    <CardHeader className="text-center">
+                        <CardTitle className="font-headline text-3xl">How Symbi AI Is Your Advantage</CardTitle>
                     </CardHeader>
-                    <CardContent>
-                    <CardDescription className="text-base">{item.description}</CardDescription>
+                    <CardContent className="text-center text-muted-foreground text-lg max-w-4xl mx-auto">
+                        <p>Our platform doesn't just help you keep up; it puts you light-years ahead. We automate the entire process of SEO, GEO, and AGO, so you don't need to become a tech expert. We analyze the data, figure out what search engines and AIs are looking for, and automatically optimize your online presence. You just need to be ready for more customers to find you, recommended by the very technology they use every day.</p>
                     </CardContent>
-                </Card>
-                ))}
+                    </Card>
             </div>
-            </div>
-            <Card className="mt-24 bg-gradient-to-br from-card via-accent/10 to-secondary border-accent/50">
-                <CardHeader className="text-center">
-                    <CardTitle className="font-headline text-3xl">How Symbi AI Is Your Advantage</CardTitle>
-                </CardHeader>
-                <CardContent className="text-center text-muted-foreground text-lg max-w-4xl mx-auto">
-                    <p>Our platform doesn't just help you keep up; it puts you light-years ahead. We automate the entire process of SEO, GEO, and AGO, so you don't need to become a tech expert. We analyze the data, figure out what search engines and AIs are looking for, and automatically optimize your online presence. You just need to be ready for more customers to find you, recommended by the very technology they use every day.</p>
-                </CardContent>
-                </Card>
         </div>
     </PublicPageLayout>
   )
