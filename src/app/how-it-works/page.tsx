@@ -4,11 +4,6 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { PublicPageLayout } from "@/components/public-page-layout"
 import { ScanText, ArrowRight, Bot, Target, CheckCircle, Database, Milestone } from "lucide-react"
-import Image from "next/image"
-import { PlaceHolderImages } from "@/lib/placeholder-images"
-
-
-const heroImage = PlaceHolderImages.find(p => p.id === 'how-it-works-hero');
 
 const processSteps = [
     {
@@ -39,8 +34,15 @@ export default function HowItWorksPage() {
             <div className="bg-background text-foreground">
                 {/* Hero Section */}
                 <section className="relative py-20 md:py-32 text-center">
-                    <div className="absolute inset-0">
-                        {heroImage && <Image src={heroImage.imageUrl} alt="How it works hero" fill style={{objectFit: 'cover'}} className="opacity-10" data-ai-hint={heroImage.imageHint} />}
+                    <div className="absolute inset-0 w-full h-full overflow-hidden z-0">
+                        <video 
+                            autoPlay 
+                            loop 
+                            muted 
+                            playsInline
+                            className="w-full h-full object-cover opacity-20"
+                            src="https://adilo.bigcommand.com/a72bb922-ffa8-44d9-9d44-6ca122d078fc.mp4"
+                        />
                         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent"></div>
                     </div>
                     <div className="container mx-auto relative z-10 px-4">
