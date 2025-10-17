@@ -9,9 +9,14 @@ import { getAuth } from 'firebase/auth'
 const schema = z.object({
   topic: z.string().min(3, 'Topic must be at least 3 characters long'),
   keywords: z.string().min(3, 'Keywords must be at least 3 characters long'),
-  targetAudience: z.string().min(3, 'Target audience must be at least 3 characters long'),
-  tone: z.string(),
   length: z.string(),
+
+  // Brand profile fields (optional)
+  companyName: z.string().optional(),
+  missionStatement: z.string().optional(),
+  brandVoice: z.string().optional(),
+  targetAudience: z.string().optional(),
+  keyProducts: z.string().optional(),
 })
 
 type FormState = {
@@ -30,9 +35,13 @@ export async function createBlogPost(prevState: FormState, formData: FormData): 
   const validatedFields = schema.safeParse({
     topic: formData.get('topic'),
     keywords: formData.get('keywords'),
-    targetAudience: formData.get('targetAudience'),
-    tone: formData.get('tone'),
     length: formData.get('length'),
+    // Pass brand profile data from the form
+    companyName: formData.get('companyName'),
+    missionStatement: formData.get('missionStatement'),
+    brandVoice: formData.get('brandVoice'),
+    targetAudience: formData.get('targetAudience'),
+    keyProducts: formData.get('keyProducts'),
   })
 
   if (!validatedFields.success) {
@@ -50,7 +59,8 @@ export async function createBlogPost(prevState: FormState, formData: FormData): 
     if (!currentUser) {
         return { data: null, error: 'You must be logged in to create content.', errors: null }
     }
-
+    
+    // The validated data now includes the brand profile
     const result = await generateBlogPost(validatedFields.data as GenerateBlogPostInput)
     
     // Save to Firestore

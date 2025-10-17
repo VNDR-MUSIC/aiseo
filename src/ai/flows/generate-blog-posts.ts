@@ -14,9 +14,14 @@ import {z} from 'genkit';
 const GenerateBlogPostInputSchema = z.object({
   topic: z.string().describe('The topic of the blog post.'),
   keywords: z.string().describe('Comma-separated keywords for SEO optimization.'),
-  targetAudience: z.string().describe('The target audience for the blog post.'),
-  tone: z.string().describe('The desired tone of the blog post (e.g., informative, persuasive, humorous).'),
   length: z.string().describe('The desired length of the blog post (e.g., short, medium, long).'),
+  
+  // Brand Profile fields
+  companyName: z.string().optional().describe("The user's company name."),
+  missionStatement: z.string().optional().describe("The company's mission statement."),
+  brandVoice: z.string().optional().describe("The desired brand voice and tone (e.g., formal, witty, inspiring)."),
+  targetAudience: z.string().optional().describe("A description of the primary target audience."),
+  keyProducts: z.string().optional().describe("A summary of the company's key products or services."),
 });
 export type GenerateBlogPostInput = z.infer<typeof GenerateBlogPostInputSchema>;
 
@@ -35,19 +40,30 @@ const prompt = ai.definePrompt({
   name: 'generateBlogPostPrompt',
   input: {schema: GenerateBlogPostInputSchema},
   output: {schema: GenerateBlogPostOutputSchema},
-  prompt: `You are an expert content creator specializing in generating high-quality blog posts and knowledge base articles with SEO optimization.
+  prompt: `You are an expert content creator and brand strategist specializing in generating high-quality blog posts with SEO optimization, perfectly matching a company's brand identity.
 
-  You will use the provided topic, keywords, target audience, tone, and length to generate a blog post that is engaging and informative.
-  The output should be in Markdown format.
+  You will generate a blog post based on the following topic and brand profile.
+  The output must be in Markdown format.
   You will also provide SEO recommendations to improve search engine rankings.
 
-  Topic: {{{topic}}}
-  Keywords: {{{keywords}}}
-  Target Audience: {{{targetAudience}}}
-  Tone: {{{tone}}}
-  Length: {{{length}}}
+  ## Content Brief
+  - Topic: {{{topic}}}
+  - Keywords for SEO: {{{keywords}}}
+  - Desired Length: {{{length}}}
 
-  Generate the blog post now.`,
+  ## Brand DNA
+  {{#if companyName}}- Company Name: {{{companyName}}}{{/if}}
+  {{#if missionStatement}}- Mission: {{{missionStatement}}}{{/if}}
+  {{#if brandVoice}}- Brand Voice & Tone: Write in a style that is **{{brandVoice}}**.{{/if}}
+  {{#if targetAudience}}- Target Audience: The content should be written for **{{targetAudience}}**.{{/if}}
+  {{#if keyProducts}}- Key Products/Services to mention where relevant: {{{keyProducts}}}{{/if}}
+
+  {{#unless brandVoice}}
+  - Brand Voice & Tone: Write in a neutral, informative style.
+  {{/unless}}
+
+  Generate the blog post now. Ensure it is engaging, informative, and perfectly aligned with the provided Brand DNA.
+  `,
 });
 
 const generateBlogPostFlow = ai.defineFlow(
