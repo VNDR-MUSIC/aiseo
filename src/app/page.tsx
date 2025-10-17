@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Bot, Target, TrendingUp, CheckCircle, TrafficCone, BarChart, EyeOff } from "lucide-react";
+import { ArrowRight, Bot, Target, TrendingUp, CheckCircle, TrafficCone, BarChart, EyeOff, ThumbsDown, UserRoundX, LineChart } from "lucide-react";
 import { PublicPageLayout } from "@/components/public-page-layout";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
@@ -29,7 +29,22 @@ const painPoints = [
         title: "The New Invisibility",
         description: "If your business isn't optimized for AI queries and structured answers, you simply won't be chosen as a source. In the age of AI, not being seen means you effectively don't exist.",
         icon: EyeOff,
-    }
+    },
+    {
+        title: "Eroding Customer Trust",
+        description: "When an AI misrepresents your products or services, it's not just a technical error—it's a breach of trust with your potential customers, damaging your reputation at the first point of contact.",
+        icon: ThumbsDown,
+    },
+    {
+        title: "Outdated Analytics",
+        description: "Traditional metrics from tools like Google Analytics are becoming obsolete. They can't tell you how you're performing in AI conversations, leaving you blind to your true digital reach.",
+        icon: LineChart,
+    },
+    {
+        title: "The Inhuman Touch",
+        description: "AI can strip the personality, emotion, and unique perspective from your brand's message, turning your carefully crafted content into a generic, soulless summary that fails to connect with an audience.",
+        icon: UserRoundX,
+    },
 ]
 
 const pricing = [
@@ -125,7 +140,7 @@ export default function SymbiLanding() {
             <p className="text-lg text-muted-foreground mb-16 max-w-3xl mx-auto">
                 The rise of AI search isn't a distant future—it's actively costing you customers right now. Traditional SEO can't keep up. Here's what's happening behind the scenes.
             </p>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-7xl mx-auto">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
                 {painPoints.map((point, i) => (
                     <Card key={i} className="bg-card/50 border-border text-left p-6 flex flex-col items-start transform transition-transform hover:-translate-y-2">
                         <div className="mb-4 bg-accent/20 text-accent p-3 rounded-full w-fit">
