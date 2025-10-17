@@ -68,23 +68,23 @@ export default function WhoNeedsThisPage() {
                     <div className="container mx-auto px-4">
                         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                             {personas.map(persona => (
-                                <Card key={persona.title} className="bg-card/50 border-border flex flex-col">
-                                    <CardHeader>
-                                         <div className="flex items-center gap-4 mb-2">
-                                            <div className="flex size-14 items-center justify-center rounded-lg bg-accent/20">
-                                                <persona.icon className="size-8 text-accent" />
+                                <Card key={persona.title} className="bg-card/50 border-border flex flex-col overflow-hidden">
+                                    <CardHeader className="relative bg-gradient-to-br from-card to-accent/10 p-8">
+                                        <div className="flex items-center gap-6">
+                                            <div className="flex size-16 items-center justify-center rounded-lg bg-accent/20 border border-accent/30 shadow-inner">
+                                                <persona.icon className="size-10 text-accent" />
                                             </div>
                                             <CardTitle className="font-headline text-3xl">{persona.title}</CardTitle>
                                         </div>
                                     </CardHeader>
-                                    <CardContent className="flex-grow">
-                                        <div className="space-y-4">
+                                    <CardContent className="flex-grow pt-6">
+                                        <div className="space-y-6">
                                             <div>
-                                                <h3 className="font-semibold text-destructive mb-1">The Problem:</h3>
+                                                <h3 className="font-headline text-xl font-semibold text-destructive mb-2">The Problem:</h3>
                                                 <p className="text-muted-foreground">{persona.description}</p>
                                             </div>
-                                            <div>
-                                                <h3 className="font-semibold text-accent mb-1">The Solution:</h3>
+                                            <div className="relative rounded-lg bg-secondary/50 p-4 border-l-4 border-accent">
+                                                <h3 className="font-headline text-xl font-semibold text-accent mb-2">The Solution:</h3>
                                                 <p className="text-muted-foreground">{persona.solution}</p>
                                             </div>
                                         </div>
