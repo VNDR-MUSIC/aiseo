@@ -19,6 +19,9 @@ export function PublicPageLayout({ children }: { children: React.ReactNode }) {
                         <Link href="/how-it-works" className="transition-colors hover:text-foreground/80 text-foreground/60">
                             How It Works
                         </Link>
+                        <Link href="/who-needs-this" className="transition-colors hover:text-foreground/80 text-foreground/60">
+                            Who Needs This?
+                        </Link>
                         <Link href="/about" className="transition-colors hover:text-foreground/80 text-foreground/60">
                             About
                         </Link>
@@ -58,6 +61,7 @@ export function PublicPageLayout({ children }: { children: React.ReactNode }) {
                             <h4 className="font-semibold text-foreground mb-2">Resources</h4>
                             <ul className="space-y-2">
                                 <li><Link href="/how-it-works" className="hover:text-foreground transition">How It Works</Link></li>
+                                <li><Link href="/who-needs-this" className="hover:text-foreground transition">Who Needs This?</Link></li>
                                 <li><Link href="/what-it-means" className="hover:text-foreground transition">What It All Means</Link></li>
                                 <li><Link href="/contact" className="hover:text-foreground transition">Contact</Link></li>
                             </ul>
