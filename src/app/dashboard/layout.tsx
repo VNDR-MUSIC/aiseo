@@ -24,6 +24,7 @@ import {
   LogOut,
   Settings,
   User,
+  HelpCircle,
 } from "lucide-react"
 import { Logo, LogoWithText } from "@/components/logo"
 import { Button } from "@/components/ui/button"
@@ -46,6 +47,7 @@ const navItems = [
   { href: "/dashboard/content-generation", icon: PenSquare, label: "Content Generation", role: "content reviewer" },
   { href: "/dashboard/reports", icon: FileText, label: "Reports", role: "client manager" },
   { href: "/dashboard/legal", icon: BookOpen, label: "Legal Docs", role: "admin" },
+  { href: "/what-it-means", icon: HelpCircle, label: "What It Means", role: "admin" },
 ];
 
 const userRoles: Record<string, string[]> = {

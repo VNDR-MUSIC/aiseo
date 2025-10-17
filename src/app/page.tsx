@@ -155,6 +155,7 @@ export default function SymbiLanding() {
       <footer className="py-10 bg-background text-center text-muted-foreground">
         <p>© 2025 Symbi. All rights reserved.</p>
         <div className="flex justify-center space-x-6 mt-4">
+          <Link href="/what-it-means" className="hover:text-foreground transition">What It All Means</Link>
           <Link href="#" className="hover:text-foreground transition">Terms & Conditions</Link>
           <Link href="#" className="hover:text-foreground transition">Privacy Policy</Link>
           <Link href="#" className="hover:text-foreground transition">Contact</Link>
