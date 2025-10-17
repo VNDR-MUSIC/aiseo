@@ -28,37 +28,46 @@ function getAuthErrorMessage(error: FirebaseError): string {
 }
 
 /** Initiate anonymous sign-in (non-blocking). */
-export function initiateAnonymousSignIn(authInstance: Auth, onError?: () => void): void {
-  signInAnonymously(authInstance).catch((error: FirebaseError) => {
-    toast({
-      variant: 'destructive',
-      title: 'Anonymous Sign-In Failed',
-      description: getAuthErrorMessage(error),
+export function initiateAnonymousSignIn(authInstance: Auth, onSettled?: () => void): void {
+  signInAnonymously(authInstance)
+    .catch((error: FirebaseError) => {
+      toast({
+        variant: 'destructive',
+        title: 'Anonymous Sign-In Failed',
+        description: getAuthErrorMessage(error),
+      });
+    })
+    .finally(() => {
+        onSettled?.();
     });
-    onError?.();
-  });
 }
 
 /** Initiate email/password sign-up (non-blocking). */
-export function initiateEmailSignUp(authInstance: Auth, email: string, password: string, onError?: () => void): void {
-  createUserWithEmailAndPassword(authInstance, email, password).catch((error: FirebaseError) => {
-    toast({
-      variant: 'destructive',
-      title: 'Registration Failed',
-      description: getAuthErrorMessage(error),
+export function initiateEmailSignUp(authInstance: Auth, email: string, password: string, onSettled?: () => void): void {
+  createUserWithEmailAndPassword(authInstance, email, password)
+    .catch((error: FirebaseError) => {
+      toast({
+        variant: 'destructive',
+        title: 'Registration Failed',
+        description: getAuthErrorMessage(error),
+      });
+    })
+    .finally(() => {
+        onSettled?.();
     });
-    onError?.();
-  });
 }
 
 /** Initiate email/password sign-in (non-blocking). */
-export function initiateEmailSignIn(authInstance: Auth, email: string, password: string, onError?: () => void): void {
-  signInWithEmailAndPassword(authInstance, email, password).catch((error: FirebaseError) => {
-    toast({
-      variant: 'destructive',
-      title: 'Login Failed',
-      description: getAuthErrorMessage(error),
+export function initiateEmailSignIn(authInstance: Auth, email: string, password: string, onSettled?: () => void): void {
+  signInWithEmailAndPassword(authInstance, email, password)
+    .catch((error: FirebaseError) => {
+      toast({
+        variant: 'destructive',
+        title: 'Login Failed',
+        description: getAuthErrorMessage(error),
+      });
+    })
+    .finally(() => {
+        onSettled?.();
     });
-    onError?.();
-  });
 }

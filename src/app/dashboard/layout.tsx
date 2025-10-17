@@ -35,6 +35,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { PlaceHolderImages } from "@/lib/placeholder-images"
 import { useAuth, useUser } from "@/firebase"
+import { useUserRole } from "@/hooks/use-user-role"
 import { useEffect } from "react"
 import { signOut } from "firebase/auth"
 
@@ -72,6 +73,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   const { user, isUserLoading } = useUser();
   const auth = useAuth();
   const router = useRouter();
+  const { role, isLoading: isRoleLoading } = useUserRole();
 
   useEffect(() => {
     if (!isUserLoading && !user) {
@@ -83,10 +85,9 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     signOut(auth);
   };
   
-  // This is a mock role. In a real app, this would come from the user object.
-  const userRole = 'admin'; 
+  const isLoading = isUserLoading || isRoleLoading;
 
-  if (isUserLoading || !user) {
+  if (isLoading || !user) {
     return (
         <div className="flex min-h-screen w-full items-center justify-center">
             <Loader2 className="h-16 w-16 animate-spin text-accent" />
@@ -94,6 +95,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     );
   }
 
+  const visibleNavItems = navItems.filter(item => hasAccess(item.role, role || ''));
 
   return (
     <SidebarProvider>
@@ -109,7 +111,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         </SidebarHeader>
         <SidebarContent className="p-2">
           <SidebarMenu>
-            {navItems.filter(item => hasAccess(item.role, userRole)).map((item) => (
+            {visibleNavItems.map((item) => (
               <SidebarMenuItem key={item.href}>
                 <SidebarMenuButton
                   asChild
@@ -157,7 +159,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                     </Avatar>
                     <div className="flex flex-col group-data-[collapsible=icon]:hidden">
                         <span className="text-sm font-medium text-foreground">{user.displayName || user.email}</span>
-                        <span className="text-xs text-muted-foreground">{user.email}</span>
+                        <span className="text-xs text-muted-foreground">{role || 'Loading role...'}</span>
                     </div>
                 </Button>
             </DropdownMenuTrigger>

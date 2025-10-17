@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -14,10 +14,35 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { LogoWithText } from "@/components/logo";
-import { useAuth, useUser } from "@/firebase";
-import { initiateEmailSignUp } from "@/firebase/non-blocking-login";
+import { useAuth, useUser, setDocumentNonBlocking } from "@/firebase";
+import { doc, getFirestore } from 'firebase/firestore'
+import {
+  Auth,
+  createUserWithEmailAndPassword,
+  updateProfile,
+  FirebaseError,
+} from 'firebase/auth';
 import { useToast } from "@/hooks/use-toast";
 import { Loader2 } from "lucide-react";
+
+// Helper to get a user-friendly error message from a FirebaseError
+function getAuthErrorMessage(error: FirebaseError): string {
+  switch (error.code) {
+    case 'auth/invalid-email':
+      return 'The email address is not valid.';
+    case 'auth/user-disabled':
+      return 'This user account has been disabled.';
+    case 'auth/user-not-found':
+    case 'auth/wrong-password':
+      return 'Invalid email or password.';
+    case 'auth/email-already-in-use':
+      return 'This email address is already in use.';
+    case 'auth/weak-password':
+      return 'The password is too weak. Please use at least 6 characters.';
+    default:
+      return 'An unexpected authentication error occurred.';
+  }
+}
 
 export default function RegisterPage() {
   const [fullName, setFullName] = useState('');
@@ -28,6 +53,39 @@ export default function RegisterPage() {
   const router = useRouter();
   const { toast } = useToast();
   const { user, isUserLoading } = useUser();
+  const firestore = getFirestore();
+
+  const initiateEmailSignUp = useCallback(async (authInstance: Auth, email: string, password: string, displayName: string) => {
+    try {
+      const userCredential = await createUserWithEmailAndPassword(authInstance, email, password);
+      await updateProfile(userCredential.user, { displayName });
+
+      const userDocRef = doc(firestore, 'users', userCredential.user.uid);
+      setDocumentNonBlocking(userDocRef, {
+        id: userCredential.user.uid,
+        email: userCredential.user.email,
+        displayName: displayName,
+        role: 'content reviewer'
+      }, { merge: true });
+
+    } catch (error) {
+      if (error instanceof FirebaseError) {
+        toast({
+          variant: 'destructive',
+          title: 'Registration Failed',
+          description: getAuthErrorMessage(error),
+        });
+      } else {
+        toast({
+          variant: 'destructive',
+          title: 'Registration Failed',
+          description: 'An unexpected error occurred.',
+        });
+      }
+      setLoading(false);
+    }
+  }, [firestore, toast]);
+
 
   useEffect(() => {
     if (!isUserLoading && user) {
@@ -43,10 +101,7 @@ export default function RegisterPage() {
       return;
     }
     setLoading(true);
-
-    initiateEmailSignUp(auth, email, password, () => {
-        setLoading(false);
-    });
+    await initiateEmailSignUp(auth, email, password, fullName);
   };
 
   if (isUserLoading || user) {

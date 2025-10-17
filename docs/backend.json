@@ -24,17 +24,16 @@
           "description": "URL of the user's profile photo.",
           "format": "uri"
         },
-        "roleIds": {
-          "type": "array",
-          "description": "References to Roles. (Relationship: User N:N Role)",
-          "items": {
-            "type": "string"
-          }
+        "role": {
+          "type": "string",
+          "description": "The role of the user, which determines their permissions.",
+          "enum": ["admin", "moderator", "client manager", "content reviewer"]
         }
       },
       "required": [
         "id",
-        "email"
+        "email",
+        "role"
       ]
     },
     "Role": {
