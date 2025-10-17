@@ -128,7 +128,7 @@ export default function HowItWorksPage() {
                                             <CardTitle className="font-headline text-2xl">Real-Time Feedback Loop</CardTitle>
                                             <CardDescription>Symbi constantly monitors and learns, creating a 'flywheel effect' of continuous improvement.</CardDescription>
                                         </div>
-d                                    </CardHeader>
+                                    </CardHeader>
                                 </Card>
                             </div>
                             <div className="relative h-[600px] rounded-2xl overflow-hidden shadow-lg">
@@ -151,4 +151,3 @@ d                                    </CardHeader>
         </PublicPageLayout>
     );
 }
-
