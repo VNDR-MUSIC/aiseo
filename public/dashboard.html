@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Studio Autofix Dashboard</title>
+  <style>
+    body { background: #111; color: #eee; font-family: monospace; padding: 1rem; }
+    .log { margin-bottom: 0.5rem; }
+    .info { color: #eee; }
+    .stdout { color: #0f0; }
+    .stderr { color: #f00; }
+  </style>
+</head>
+<body>
+  <h1>Firebase Studio Autofix Dashboard</h1>
+  <div id="logs"></div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    const socket = io();
+    const logs = document.getElementById('logs');
+    socket.on('log', data => {
+      const div = document.createElement('div');
+      div.textContent = data.msg;
+      div.className = `log ${data.type}`;
+      logs.appendChild(div);
+      window.scrollTo(0, document.body.scrollHeight);
+    });
+  </script>
+</body>
+</html>
